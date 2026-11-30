@@ -13,7 +13,7 @@ Legend: NOT RUN is not PASS. Optional features are tracked separately from manda
 | S07 Startup/windows | Implemented, unit tests pass; W01/W02 NOT RUN | Entry 2026-11-27 (S02–S08) |
 | S08 Release | Scripts, CI file, notices, user guide and ZIP done; CI run and clean VM NOT RUN; version stays `1.0.0-preview.1` | Entry 2026-11-27 (S02–S08) |
 
-V1 is NOT complete: mandatory acceptance checks in `docs/07` are not passed (see the matrix in `docs/compatibility.md`).
+V1 is NOT complete: mandatory acceptance checks in `docs/07` are not passed (see the matrix in `docs/compatibility.md`). The bundled outline icons and docs/08-customization.md arrived with the remote planning revision; Windows sign-in startup from that spec is not implemented.
 
 ## 2026-11-27 — S01 feasibility, first session
 
@@ -252,4 +252,4 @@ The edge arrows were buttons inside the capsule, so they covered icons. They are
 
 ## 2026-11-30 — clock above a hidden taskbar; open programs beside Settings
 
-In Primary (`taskbarHidden`), with the dock at the bottom and the Windows taskbar hidden, the system time and date sit just above the dock's right end and hide while a popup, notice or hover title is open. In Secondary and Primary, one button immediately left of Settings lists every open window of the current desktop. Hover or click opens that list centered above the dock; a right-click on an entry posts the window's own system-menu command. `dotnet test tests\Tavi.Application.Tests\Tavi.Application.Tests.csproj -c Release --filter FullyQualifiedName~DockProjectorTests` — exit 0, 13 passed. `dotnet test tests\Tavi.Core.Tests\Tavi.Core.Tests.csproj -c Release --filter FullyQualifiedName~Clock_sits|FullyQualifiedName~ResourceCoverage` — exit 0, 4 passed. `dotnet build src\Tavi.App\Tavi.App.csproj -c Release -p:Platform=x64` — exit 0, 0 warnings. Visual check NOT RUN.
+In Primary (`taskbarHidden`), with the dock at the bottom and the Windows taskbar hidden, the system time and date sit on one line, centered above the dock, in a half-transparent pill, and hide while a popup, notice or hover title is open. In Secondary and Primary, one button immediately left of Settings lists every open window of the current desktop. Hover or click opens that list centered above the dock; a right-click on an entry posts the window's own system-menu command. `dotnet test tests\Tavi.Application.Tests\Tavi.Application.Tests.csproj -c Release --filter FullyQualifiedName~DockProjectorTests` — exit 0, 13 passed. `dotnet test tests\Tavi.Core.Tests\Tavi.Core.Tests.csproj -c Release --filter FullyQualifiedName~Clock_sits|FullyQualifiedName~ResourceCoverage` — exit 0, 4 passed. `dotnet build src\Tavi.App\Tavi.App.csproj -c Release -p:Platform=x64` — exit 0, 0 warnings. Visual check NOT RUN.
