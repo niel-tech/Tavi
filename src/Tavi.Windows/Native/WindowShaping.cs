@@ -14,6 +14,17 @@ public static class WindowShaping
         NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GwlExStyle, ex | add);
     }
 
+    /// <summary>
+    /// Uniform window opacity. WinUI's swap chain has no per-pixel alpha, so a small overlay uses this to let the desktop
+    /// show through the whole pill, text included.
+    /// </summary>
+    public static void SetOpacity(nint hwnd, byte alpha)
+    {
+        var ex = NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GwlExStyle);
+        NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GwlExStyle, ex | (nint)NativeMethods.WsExLayered);
+        NativeMethods.SetLayeredWindowAttributes(hwnd, 0, alpha, NativeMethods.LwaAlpha);
+    }
+
     /// <summary>Lets pointer events pass through a pure display overlay (hover banner, workspace badge).</summary>
     public static void MakeClickThrough(nint hwnd)
     {

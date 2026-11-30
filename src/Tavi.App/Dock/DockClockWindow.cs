@@ -9,60 +9,61 @@ using Windows.Foundation;
 namespace Tavi.App;
 
 /// <summary>
-/// System time and date just above the dock, in the same non-activating click-through pill as the hover title.
-/// It stands in for the taskbar clock while that bar is hidden and never takes a click.
+/// One line of system time and date, centered above the dock. The whole pill is half transparent: WinUI cannot fade only
+/// the background, so the window alpha covers the text as well. Clicks pass through.
 /// </summary>
 internal sealed class DockClockWindow : Window
 {
+    public const byte Opacity = 128;
     private const int HorizontalPaddingDip = 12;
 
     private readonly Grid _root;
-    private readonly TextBlock _time;
-    private readonly TextBlock _date;
-    private string _timeText = "";
-    private string _dateText = "";
+    private readonly TextBlock _label;
+    private string _text = "";
     private RectPx _bounds;
     private bool _visible;
 
     public DockClockWindow()
     {
-        _time = new TextBlock { FontSize = 14, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center };
-        _date = new TextBlock { FontSize = 11, Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, -2, 0, 0) };
-        var stack = new StackPanel
+        _label = new TextBlock
         {
+            FontSize = 13,
+            FontWeight = FontWeights.SemiBold,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(HorizontalPaddingDip, 2, HorizontalPaddingDip, 2),
-            Children = { _time, _date },
+            Margin = new Thickness(HorizontalPaddingDip, 0, HorizontalPaddingDip, 0),
         };
         _root = new Grid
         {
             Background = UiHelpers.ThemeBrush("SolidBackgroundFillColorBaseBrush"),
-            Children = { stack },
+            Children = { _label },
         };
         Content = _root;
         UiHelpers.MakeSurface(this, noActivate: true, nativeRoundCorners: true);
-        WindowShaping.MakeClickThrough(UiHelpers.HandleOf(this));
+        var hwnd = UiHelpers.HandleOf(this);
+        WindowShaping.MakeClickThrough(hwnd);
+        WindowShaping.SetOpacity(hwnd, Opacity);
     }
 
     public bool IsShown => _visible;
 
-    public int MeasureWidthPx(string time, string date, double scale)
+    public int MeasureWidthPx(string text, double scale)
     {
-        _time.Text = time;
-        _date.Text = date;
-        _time.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        _date.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        var textDip = Math.Max(_time.DesiredSize.Width, _date.DesiredSize.Width);
-        if (textDip <= 0) textDip = Math.Max(time.Length, date.Length) * 8.0;
-        return (int)Math.Ceiling((textDip + (2 * HorizontalPaddingDip) + 4) * scale);
+        _label.Text = text;
+        _label.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        var textDip = _label.DesiredSize.Width > 0 ? _label.DesiredSize.Width : text.Length * 7.5;
+        return (int)Math.Ceiling((textDip + 4) * scale);
     }
 
-    public void ShowAt(string time, string date, RectPx bounds, ElementTheme theme)
+    public void ShowAt(string text, RectPx bounds, ElementTheme theme)
     {
         _root.RequestedTheme = theme;
-        if (_timeText != time) { _timeText = time; _time.Text = time; }
-        if (_dateText != date) { _dateText = date; _date.Text = date; }
+        if (_text != text)
+        {
+            _text = text;
+            _label.Text = text;
+        }
+
         if (_visible && _bounds == bounds) return;
         _bounds = bounds;
         var hwnd = UiHelpers.HandleOf(this);
@@ -73,6 +74,7 @@ internal sealed class DockClockWindow : Window
         }
 
         WindowShaping.PlaceTopmost(hwnd, bounds, activate: false);
+        WindowShaping.SetOpacity(hwnd, Opacity);
     }
 
     public void Hide()

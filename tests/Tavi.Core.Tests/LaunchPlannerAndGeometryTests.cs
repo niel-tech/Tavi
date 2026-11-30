@@ -216,15 +216,15 @@ public class LaunchPlannerAndGeometryTests
     }
 
     [Fact]
-    public void Clock_sits_just_above_the_right_end_of_the_dock()
+    public void Clock_sits_centered_above_the_dock()
     {
         var dock = new RectPx(760, 1010, 1160, 1070);
         var monitor = new RectPx(0, 0, 1920, 1080);
-        var bounds = DockGeometry.ClockBounds(dock, monitor, 120, 44, 1.0);
-        Assert.Equal(1160 - 120, bounds.Left);
-        Assert.Equal(1160, bounds.Right);
+        var bounds = DockGeometry.ClockBounds(dock, monitor, 120, 30, 1.0);
+        Assert.Equal(960 - 60, bounds.Left);
+        Assert.Equal(960 + 60, bounds.Right);
         Assert.Equal(1010 - 8, bounds.Bottom);
-        Assert.Equal(44, bounds.Height);
+        Assert.Equal(30, bounds.Height);
     }
 
     [Fact]

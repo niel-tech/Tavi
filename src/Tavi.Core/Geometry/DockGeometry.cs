@@ -49,8 +49,8 @@ public static class DockGeometry
     public const int MaxWidthDip = 960;
     public const int HoverBannerGapDip = 8;
     public const int PillHeightDip = 30;
-    /// <summary>Two-line system clock (time and date) shown above a bottom dock while the taskbar is hidden.</summary>
-    public const int ClockHeightDip = 44;
+    /// <summary>Single-line system clock shown above a bottom dock while the taskbar is hidden. Same height as the hover pill.</summary>
+    public const int ClockHeightDip = PillHeightDip;
 
     /// <summary>
     /// Whether Tavi controls the taskbar at all (docs/04 mode C): only in the taskbar-hidden mode while the dock is shown.
@@ -199,14 +199,16 @@ public static class DockGeometry
     }
 
     /// <summary>
-    /// System clock just above the right end of a bottom dock, with the same gap as the hover title, clamped into the monitor.
+    /// System clock centered above a bottom dock, with the same gap as the hover title, clamped into the monitor.
     /// </summary>
     public static RectPx ClockBounds(RectPx dock, RectPx monitor, int widthPx, int heightPx, double scale)
     {
         var margin = (int)Math.Ceiling(OuterMarginDip * scale);
         var gap = (int)Math.Ceiling(HoverBannerGapDip * scale);
-        var width = Math.Clamp(widthPx, 1, Math.Max(1, monitor.Width - (2 * margin)));
-        var left = Math.Clamp(dock.Right - width, monitor.Left + margin, Math.Max(monitor.Left + margin, monitor.Right - margin - width));
+        var maxWidth = Math.Max(1, monitor.Width - (2 * margin));
+        var width = Math.Clamp(widthPx, 1, maxWidth);
+        var center = dock.Left + (dock.Width / 2);
+        var left = Math.Clamp(center - (width / 2), monitor.Left + margin, Math.Max(monitor.Left + margin, monitor.Right - margin - width));
         var bottom = Math.Max(monitor.Top + heightPx, dock.Top - gap);
         return new RectPx(left, bottom - heightPx, left + width, bottom);
     }

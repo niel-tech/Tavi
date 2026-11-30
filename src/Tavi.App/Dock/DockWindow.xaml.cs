@@ -267,12 +267,11 @@ internal sealed partial class DockWindow : Window
 
         var now = DateTime.Now;
         var culture = System.Globalization.CultureInfo.CurrentCulture;
-        var time = now.ToString("t", culture);
-        var date = now.ToString("d", culture);
+        var text = now.ToString("t", culture) + "  " + now.ToString("d", culture);
         var scale = monitor.Dpi / 96.0;
-        var width = _clock.MeasureWidthPx(time, date, scale);
+        var width = _clock.MeasureWidthPx(text, scale);
         var height = (int)Math.Ceiling(DockGeometry.ClockHeightDip * scale);
-        _clock.ShowAt(time, date, DockGeometry.ClockBounds(status.Bounds, monitor.Monitor, width, height, scale), UiHelpers.ThemeOf(settings.Theme));
+        _clock.ShowAt(text, DockGeometry.ClockBounds(status.Bounds, monitor.Monitor, width, height, scale), UiHelpers.ThemeOf(settings.Theme));
     }
 
     /// <summary>The window's own system menu, not a Tavi menu. The clock stays hidden while the menu is up.</summary>
