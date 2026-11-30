@@ -1,0 +1,6 @@
+<Project>
+  <!-- Spikes are throwaway and keep inline package versions; they are not part of Tavi.sln. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>
