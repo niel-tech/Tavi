@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Test-only program: reports the identity, elevation, working directory and arguments it was started with, and can
+       probe a path with that identity. Used by the launch tests and by the manual L01-L04 checks. Never shipped. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>Tavi.TestTarget</AssemblyName>
+    <RootNamespace>Tavi.TestTarget</RootNamespace>
+  </PropertyGroup>
+
+</Project>
