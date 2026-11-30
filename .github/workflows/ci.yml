@@ -1,0 +1,46 @@
+# CI on a Windows runner: restore, x64 build, deterministic tests, portable publish.
+# Interactive native tests (Category=Interactive) are never run here: they need a real desktop, UAC and a second account.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-publish:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install .NET SDK from global.json
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Build (x64)
+        shell: pwsh
+        run: ./scripts/build.ps1
+
+      - name: Test (non-interactive)
+        shell: pwsh
+        run: ./scripts/test.ps1
+
+      - name: Publish portable single file
+        shell: pwsh
+        run: ./scripts/publish.ps1
+
+      - name: Upload test results and portable executable
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tavi-win-x64
+          path: |
+            artifacts/test-results/**
+            release/*.exe
+            release/*.sha256
+          if-no-files-found: warn

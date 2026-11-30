@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+
+  <!--
+    Gleiche Installer-Form wie Barcode Carousel:
+    Id="*" erzeugt pro Build eine neue ProductCode, UpgradeCode bleibt fest.
+    Version kommt aus dem letzten Git-Tag (installer\GetVersionFromGit.ps1). Ohne Tag gilt 1.0.0.0.
+    Die Installation ist pro Maschine und fordert daher erhöhte Rechte an. Tavi.exe selbst bleibt asInvoker.
+  -->
+  <?ifndef ProductVersion ?>
+    <?define ProductVersion = "1.0.0.0" ?>
+  <?endif ?>
+  <Product Id="*"
+           Name="Tavi"
+           Language="1033"
+           Codepage="1252"
+           Version="$(var.ProductVersion)"
+           Manufacturer="niel-tech"
+           UpgradeCode="7C2E9A14-5B6D-4E8F-9A10-3D4C5B6A7E81">
+
+    <Package InstallerVersion="200"
+             Compressed="yes"
+             InstallScope="perMachine"
+             Description="Tavi - floating workspace dock"
+             Comments="Copyright © niel-tech" />
+
+    <MajorUpgrade AllowDowngrades="yes"
+                  Schedule="afterInstallInitialize" />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="ManufacturerFolder" Name="niel-tech">
+          <Directory Id="INSTALLFOLDER" Name="Tavi">
+          </Directory>
+        </Directory>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="Tavi" />
+      </Directory>
+    </Directory>
+
+    <Feature Id="ProductFeature" Title="Tavi" Level="1">
+      <ComponentGroupRef Id="ApplicationFiles" />
+      <ComponentGroupRef Id="NetRuntimeFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+
+    <UIRef Id="WixUI_Minimal" />
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+  </Product>
+
+  <Fragment>
+    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">
+        <Component Id="MainExecutable" Guid="4F8A1C22-9D3E-4B71-A6C5-2E7F0B1D8A43">
+          <File Id="TaviExe"
+                Source="$(var.PublishDir)\Tavi.exe"
+                KeyPath="yes" />
+        </Component>
+    </ComponentGroup>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="9A6B3E55-1C84-4D2F-B7E0-6F5A2C8D1B90">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="Tavi"
+                  Description="Tavi - floating workspace dock"
+                  Target="[INSTALLFOLDER]Tavi.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\niel-tech\Tavi"
+                       Name="Installed"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>
