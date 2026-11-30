@@ -1,0 +1,20 @@
+<Window
+    x:Class="Tavi.App.DockWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Root"
+          Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+          AllowDrop="True"
+          DragOver="OnDragOver"
+          Drop="OnDrop"
+          PointerWheelChanged="OnWheel">
+        <ScrollViewer x:Name="Scroller"
+                      HorizontalScrollBarVisibility="Hidden"
+                      HorizontalScrollMode="Auto"
+                      VerticalScrollBarVisibility="Disabled"
+                      VerticalScrollMode="Disabled">
+            <StackPanel x:Name="Strip" Orientation="Horizontal" Spacing="6" Padding="8,4,8,4"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </ScrollViewer>
+    </Grid>
+</Window>

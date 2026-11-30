@@ -1,0 +1,777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="common.ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="common.save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="common.revert" xml:space="preserve">
+    <value>Revert</value>
+  </data>
+  <data name="error.generic" xml:space="preserve">
+    <value>Something went wrong. Nothing was changed.</value>
+  </data>
+  <data name="settings.title" xml:space="preserve">
+    <value>Tavi Settings</value>
+  </data>
+  <data name="nav.workspaces" xml:space="preserve">
+    <value>Workspaces</value>
+  </data>
+  <data name="nav.entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="nav.dock" xml:space="preserve">
+    <value>Dock</value>
+  </data>
+  <data name="nav.importExport" xml:space="preserve">
+    <value>Import and export</value>
+  </data>
+  <data name="nav.diagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="state.needsRecovery" xml:space="preserve">
+    <value>The settings file could not be used</value>
+  </data>
+  <data name="state.needsRecoveryBody" xml:space="preserve">
+    <value>Nothing was overwritten. Restore the last backup or start with empty settings; the damaged file is kept under a new name.</value>
+  </data>
+  <data name="state.readOnly" xml:space="preserve">
+    <value>Settings are read-only</value>
+  </data>
+  <data name="state.readOnlyBody" xml:space="preserve">
+    <value>Another Tavi instance owns the settings file. Changes are disabled in this instance.</value>
+  </data>
+  <data name="state.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="state.Maximized" xml:space="preserve">
+    <value>Maximized</value>
+  </data>
+  <data name="dock.global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="dock.settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="dock.openWindows" xml:space="preserve">
+    <value>Open windows ({0})</value>
+  </data>
+  <data name="dock.needsReview" xml:space="preserve">
+    <value>needs review before it can run</value>
+  </data>
+  <data name="dock.title" xml:space="preserve">
+    <value>Dock</value>
+  </data>
+  <data name="dock.moveLeft" xml:space="preserve">
+    <value>Dock on the left</value>
+  </data>
+  <data name="dock.moveRight" xml:space="preserve">
+    <value>Dock on the right</value>
+  </data>
+  <data name="dock.moveBottom" xml:space="preserve">
+    <value>Dock at the bottom</value>
+  </data>
+  <data name="dock.mode" xml:space="preserve">
+    <value>Display mode</value>
+  </data>
+  <data name="dock.mode.supplementary" xml:space="preserve">
+    <value>Supplementary: the dock floats above the Windows taskbar</value>
+  </data>
+  <data name="dock.mode.primary" xml:space="preserve">
+    <value>Secondary: a button left of Settings lists every open program on this desktop (needs an auto-hiding taskbar)</value>
+  </data>
+  <data name="dock.mode.taskbarHidden" xml:space="preserve">
+    <value>Primary: the Windows taskbar is hidden. The Windows icon shows and hides it. Tavi switches the taskbar's auto-hide setting while this mode is active and restores it when you leave.</value>
+  </data>
+  <data name="dock.taskbar" xml:space="preserve">
+    <value>Show or hide the Windows taskbar</value>
+  </data>
+  <data name="dock.fallback" xml:space="preserve">
+    <value>The secondary mode needs the Windows taskbar to hide automatically. The dock stays in supplementary mode until it does.</value>
+  </data>
+  <data name="dock.effective" xml:space="preserve">
+    <value>Active mode: {0}</value>
+  </data>
+  <data name="dock.iconSize" xml:space="preserve">
+    <value>Icon size</value>
+  </data>
+  <data name="dock.iconSizeValue" xml:space="preserve">
+    <value>Icon size: {0} px (device-independent)</value>
+  </data>
+  <data name="dock.bottomGap" xml:space="preserve">
+    <value>Distance to the taskbar</value>
+  </data>
+  <data name="dock.bottomGapValue" xml:space="preserve">
+    <value>Distance to the taskbar: {0} px (device-independent)</value>
+  </data>
+  <data name="dock.theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="dock.language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="dock.reserve" xml:space="preserve">
+    <value>Reserve screen space</value>
+  </data>
+  <data name="dock.reserveNote" xml:space="preserve">
+    <value>Not available in this version: the dock overlays windows instead of shrinking the work area.</value>
+  </data>
+  <data name="dock.hotkeys" xml:space="preserve">
+    <value>Shortcuts: Ctrl+Alt+D opens the dock as a keyboard menu, Ctrl+Alt+T opens Settings. If another program already uses a shortcut, use the tray icon instead.</value>
+  </data>
+  <data name="theme.System" xml:space="preserve">
+    <value>Follow Windows</value>
+  </data>
+  <data name="theme.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="theme.Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="language.system" xml:space="preserve">
+    <value>Follow Windows</value>
+  </data>
+  <data name="language.en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="language.de" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="kind.Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="kind.Executable" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="kind.Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="kind.File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="kind.Shortcut" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="kind.Url" xml:space="preserve">
+    <value>Web link</value>
+  </data>
+  <data name="kind.Script" xml:space="preserve">
+    <value>PowerShell script</value>
+  </data>
+  <data name="kind.Rdp" xml:space="preserve">
+    <value>Remote Desktop file</value>
+  </data>
+  <data name="mode.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="mode.Elevated" xml:space="preserve">
+    <value>Run as administrator (UAC)</value>
+  </data>
+  <data name="mode.OtherUser" xml:space="preserve">
+    <value>Run as another user</value>
+  </data>
+  <data name="mode.OtherUserElevated" xml:space="preserve">
+    <value>Run as another user as administrator (UAC)</value>
+  </data>
+  <data name="mode.NetworkOnly" xml:space="preserve">
+    <value>Network credentials only</value>
+  </data>
+  <data name="mode.note.elevated" xml:space="preserve">
+    <value>Windows asks for consent each time. Tavi itself stays unelevated.</value>
+  </data>
+  <data name="mode.note.otherUser" xml:space="preserve">
+    <value>Windows asks for the account and password each time. Tavi never stores or logs them.</value>
+  </data>
+  <data name="mode.note.otherUserElevated" xml:space="preserve">
+    <value>Windows asks for the account, then that account confirms administrator rights. Tavi itself stays unelevated and never stores the password.</value>
+  </data>
+  <data name="mode.note.networkOnly" xml:space="preserve">
+    <value>The program runs as you; only network access uses the entered account. Tavi cannot verify that the network sign-in worked.</value>
+  </data>
+  <data name="popup.search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="popup.back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="popup.add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="popup.editGroup" xml:space="preserve">
+    <value>Edit group</value>
+  </data>
+  <data name="popup.group" xml:space="preserve">
+    <value>group</value>
+  </data>
+  <data name="menu.workspaces" xml:space="preserve">
+    <value>Workspaces</value>
+  </data>
+  <data name="menu.desktopName" xml:space="preserve">
+    <value>Desktop {0}</value>
+  </data>
+  <data name="menu.globalHint" xml:space="preserve">
+    <value>Global pins only</value>
+  </data>
+  <data name="menu.noGlobalDesktop" xml:space="preserve">
+    <value>Every desktop already belongs to a workspace.</value>
+  </data>
+  <data name="menu.unbound" xml:space="preserve">
+    <value>Not bound to a desktop. Bind it in Settings.</value>
+  </data>
+  <data name="menu.orphaned" xml:space="preserve">
+    <value>Its desktop no longer exists. Rebind it in Settings.</value>
+  </data>
+  <data name="menu.noDesktops" xml:space="preserve">
+    <value>Virtual desktops are not available on this Windows version.</value>
+  </data>
+  <data name="menu.startWorkspace" xml:space="preserve">
+    <value>Start apps of this workspace</value>
+  </data>
+  <data name="menu.noAutoStart" xml:space="preserve">
+    <value>No entry is marked to start automatically.</value>
+  </data>
+  <data name="menu.cancelStartup" xml:space="preserve">
+    <value>Cancel startup</value>
+  </data>
+  <data name="menu.adoptDesktop" xml:space="preserve">
+    <value>Create workspace "{0}" for this desktop</value>
+  </data>
+  <data name="menu.settings" xml:space="preserve">
+    <value>Workspaces and settings…</value>
+  </data>
+  <data name="menu.dock" xml:space="preserve">
+    <value>Dock</value>
+  </data>
+  <data name="menu.windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="menu.open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="menu.newInstance" xml:space="preserve">
+    <value>Start new instance</value>
+  </data>
+  <data name="menu.runAsAdmin" xml:space="preserve">
+    <value>Run as administrator</value>
+  </data>
+  <data name="menu.runAsOther" xml:space="preserve">
+    <value>Run as another user…</value>
+  </data>
+  <data name="menu.runAsOtherPlain" xml:space="preserve">
+    <value>Without administrator rights</value>
+  </data>
+  <data name="menu.runAsOtherAdmin" xml:space="preserve">
+    <value>Start as administrator</value>
+  </data>
+  <data name="menu.removeDockShortcut" xml:space="preserve">
+    <value>Remove shortcut</value>
+  </data>
+  <data name="menu.pinToWorkspace" xml:space="preserve">
+    <value>Pin to "{0}"</value>
+  </data>
+  <data name="menu.pinGlobal" xml:space="preserve">
+    <value>Pin globally</value>
+  </data>
+  <data name="menu.pinOpenUnavailable" xml:space="preserve">
+    <value>Program path is unavailable or settings are read-only.</value>
+  </data>
+  <data name="menu.networkOnly" xml:space="preserve">
+    <value>Use network credentials only…</value>
+  </data>
+  <data name="menu.modeNotForKind" xml:space="preserve">
+    <value>Not available for this type of entry</value>
+  </data>
+  <data name="menu.edit" xml:space="preserve">
+    <value>Edit…</value>
+  </data>
+  <data name="menu.remove" xml:space="preserve">
+    <value>Remove from Tavi…</value>
+  </data>
+  <data name="menu.removeConfirm" xml:space="preserve">
+    <value>Remove "{0}" from Tavi? The program or file itself is not touched.</value>
+  </data>
+  <data name="menu.removeGroupConfirm" xml:space="preserve">
+    <value>Remove the group "{0}" and its {1} entries from Tavi? Nothing on disk is touched.</value>
+  </data>
+  <data name="menu.removeYes" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="menu.cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="launch.prefix" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="launch.started" xml:space="preserve">
+    <value>Started.</value>
+  </data>
+  <data name="launch.activated" xml:space="preserve">
+    <value>Existing window brought forward.</value>
+  </data>
+  <data name="launch.cancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="launch.skipped" xml:space="preserve">
+    <value>skipped</value>
+  </data>
+  <data name="launch.unverified" xml:space="preserve">
+    <value>Started, but the result could not be verified.</value>
+  </data>
+  <data name="launch.placementUnverified" xml:space="preserve">
+    <value>Started, but no matching window was found to place.</value>
+  </data>
+  <data name="launch.error.InvalidPlan" xml:space="preserve">
+    <value>This entry cannot be started as configured. Check its settings.</value>
+  </data>
+  <data name="launch.error.PathNotFound" xml:space="preserve">
+    <value>The file or folder was not found. It may be offline or moved.</value>
+  </data>
+  <data name="launch.error.AccessDenied" xml:space="preserve">
+    <value>Access was denied for the current account.</value>
+  </data>
+  <data name="launch.error.ForegroundDenied" xml:space="preserve">
+    <value>Windows does not let Tavi bring this window to the front. This happens with programs that run with administrator rights. Select the window in the taskbar or with Alt+Tab.</value>
+  </data>
+  <data name="launch.error.IdentityAccessDenied" xml:space="preserve">
+    <value>The other account could not start the program. Windows denied access.</value>
+  </data>
+  <data name="launch.error.ElevationRequired" xml:space="preserve">
+    <value>This program requires administrator rights. Use "Run as administrator", or under "Run as another user" choose "Start as administrator".</value>
+  </data>
+  <data name="launch.error.CredentialConflict" xml:space="preserve">
+    <value>Windows already has a connection to this server with other credentials. Disconnect it first.</value>
+  </data>
+  <data name="launch.error.InvalidCredentials" xml:space="preserve">
+    <value>The account or password was not accepted.</value>
+  </data>
+  <data name="launch.error.SecondaryLogonUnavailable" xml:space="preserve">
+    <value>Windows cannot start programs as another user right now (secondary logon service).</value>
+  </data>
+  <data name="launch.error.PolicyDenied" xml:space="preserve">
+    <value>A Windows policy blocks this program.</value>
+  </data>
+  <data name="launch.error.Timeout" xml:space="preserve">
+    <value>The operation took too long and was stopped.</value>
+  </data>
+  <data name="launch.error.Cancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="launch.error.NotReviewed" xml:space="preserve">
+    <value>This imported entry must be reviewed in Settings before it can run. Click to review.</value>
+  </data>
+  <data name="launch.error.Unknown" xml:space="preserve">
+    <value>The entry could not be started.</value>
+  </data>
+  <data name="launch.nativeCode" xml:space="preserve">
+    <value>(Windows error code {0}, 0x{1})</value>
+  </data>
+  <data name="launch.error.None" xml:space="preserve">
+    <value>The entry could not be started.</value>
+  </data>
+  <data name="startup.finishedWithProblems" xml:space="preserve">
+    <value>Workspace start finished: {0} of {1} entries started, {2} need attention. Click for details.</value>
+  </data>
+  <data name="drop.addTo" xml:space="preserve">
+    <value>Add to {0}</value>
+  </data>
+  <data name="drop.addGlobal" xml:space="preserve">
+    <value>Add to global pins</value>
+  </data>
+  <data name="tray.menu" xml:space="preserve">
+    <value>Open dock menu</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="tray.showDock" xml:space="preserve">
+    <value>Show dock</value>
+  </data>
+  <data name="tray.restoreBackup" xml:space="preserve">
+    <value>Restore last backup</value>
+  </data>
+  <data name="tray.startEmpty" xml:space="preserve">
+    <value>Start with empty settings</value>
+  </data>
+  <data name="tray.openLogs" xml:space="preserve">
+    <value>Open log folder</value>
+  </data>
+  <data name="tray.exit" xml:space="preserve">
+    <value>Exit Tavi</value>
+  </data>
+  <data name="ws.title" xml:space="preserve">
+    <value>Workspaces</value>
+  </data>
+  <data name="ws.add" xml:space="preserve">
+    <value>Add workspace</value>
+  </data>
+  <data name="ws.remove" xml:space="preserve">
+    <value>Remove workspace</value>
+  </data>
+  <data name="ws.removeBody" xml:space="preserve">
+    <value>Remove the workspace "{0}" and its entries from Tavi? The Windows desktop and its windows are not changed.</value>
+  </data>
+  <data name="ws.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ws.autoStart" xml:space="preserve">
+    <value>Start marked entries when this workspace is first opened in a session</value>
+  </data>
+  <data name="ws.autoStartNote" xml:space="preserve">
+    <value>Off by default. Only entries marked "start automatically" are started, one at a time, and only after you switched to this workspace yourself.</value>
+  </data>
+  <data name="ws.globalNote" xml:space="preserve">
+    <value>Global is not a workspace. One click switches to a desktop that is not assigned to a workspace.</value>
+  </data>
+  <data name="ws.globalStatus" xml:space="preserve">
+    <value>Desktop without a workspace</value>
+  </data>
+  <data name="ws.dockShortcut" xml:space="preserve">
+    <value>Dock shortcut</value>
+  </data>
+  <data name="ws.dockShortcutNote" xml:space="preserve">
+    <value>One click on the icon to the right of the workspace button switches the desktop. The order is the dock order.</value>
+  </data>
+  <data name="ws.dockEarlier" xml:space="preserve">
+    <value>Move left</value>
+  </data>
+  <data name="ws.dockLater" xml:space="preserve">
+    <value>Move right</value>
+  </data>
+  <data name="ws.desktop" xml:space="preserve">
+    <value>Windows desktop</value>
+  </data>
+  <data name="ws.desktopChoose" xml:space="preserve">
+    <value>Existing desktop</value>
+  </data>
+  <data name="ws.bind" xml:space="preserve">
+    <value>Bind to selected desktop</value>
+  </data>
+  <data name="ws.unbind" xml:space="preserve">
+    <value>Unbind</value>
+  </data>
+  <data name="ws.createDesktop" xml:space="preserve">
+    <value>Create new desktop and bind</value>
+  </data>
+  <data name="ws.switch" xml:space="preserve">
+    <value>Switch to this desktop</value>
+  </data>
+  <data name="ws.removeDesktop" xml:space="preserve">
+    <value>Remove Windows desktop…</value>
+  </data>
+  <data name="ws.removeDesktopBody" xml:space="preserve">
+    <value>Remove the Windows desktop bound to "{0}"? Windows moves its open windows to a neighbouring desktop; Tavi closes no applications. The workspace stays and becomes unbound.</value>
+  </data>
+  <data name="ws.unbound" xml:space="preserve">
+    <value>Not bound to a desktop</value>
+  </data>
+  <data name="ws.missing" xml:space="preserve">
+    <value>Desktop no longer exists</value>
+  </data>
+  <data name="ws.current" xml:space="preserve">
+    <value>current desktop</value>
+  </data>
+  <data name="ws.startup" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="ws.start" xml:space="preserve">
+    <value>Start marked entries now</value>
+  </data>
+  <data name="ws.cancelStart" xml:space="preserve">
+    <value>Cancel startup</value>
+  </data>
+  <data name="ws.startNeedsActive" xml:space="preserve">
+    <value>Switch to this workspace first. Tavi never switches desktops by itself.</value>
+  </data>
+  <data name="ws.startProgress" xml:space="preserve">
+    <value>{0} of {1} entries processed</value>
+  </data>
+  <data name="ws.empty" xml:space="preserve">
+    <value>No workspaces yet. Add one, or adopt the current desktop from the dock menu.</value>
+  </data>
+  <data name="entries.title" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="entries.scope" xml:space="preserve">
+    <value>Show entries of</value>
+  </data>
+  <data name="entries.addFile" xml:space="preserve">
+    <value>Add file or program</value>
+  </data>
+  <data name="entries.addFolder" xml:space="preserve">
+    <value>Add folder</value>
+  </data>
+  <data name="entries.addUrl" xml:space="preserve">
+    <value>Add web link</value>
+  </data>
+  <data name="entries.addGroup" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="entries.up" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="entries.down" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="entries.duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="entries.moveTo" xml:space="preserve">
+    <value>Move to…</value>
+  </data>
+  <data name="entries.copyTo" xml:space="preserve">
+    <value>Copy to…</value>
+  </data>
+  <data name="entries.remove" xml:space="preserve">
+    <value>Remove entry</value>
+  </data>
+  <data name="entries.urlHeader" xml:space="preserve">
+    <value>Address (http or https)</value>
+  </data>
+  <data name="entries.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="entries.kind" xml:space="preserve">
+    <value>Type: {0}</value>
+  </data>
+  <data name="entries.target" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="entries.browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="entries.arguments" xml:space="preserve">
+    <value>Arguments (one per line)</value>
+  </data>
+  <data name="entries.workingDirectory" xml:space="preserve">
+    <value>Working directory (optional)</value>
+  </data>
+  <data name="entries.mode" xml:space="preserve">
+    <value>Start mode</value>
+  </data>
+  <data name="entries.usernameHint" xml:space="preserve">
+    <value>Account suggestion (DOMAIN\user, no password)</value>
+  </data>
+  <data name="entries.autoStart" xml:space="preserve">
+    <value>Start automatically with the workspace</value>
+  </data>
+  <data name="entries.icon" xml:space="preserve">
+    <value>Icon file (optional)</value>
+  </data>
+  <data name="entries.iconSection" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="entries.iconMode" xml:space="preserve">
+    <value>Icon source</value>
+  </data>
+  <data name="entries.iconModeDefault" xml:space="preserve">
+    <value>Default (program / Windows icon)</value>
+  </data>
+  <data name="entries.iconModeWindows" xml:space="preserve">
+    <value>Windows icons</value>
+  </data>
+  <data name="entries.iconModeSvg" xml:space="preserve">
+    <value>Custom SVG icons</value>
+  </data>
+  <data name="entries.iconShowMore" xml:space="preserve">
+    <value>Show more</value>
+  </data>
+  <data name="entries.iconShowLess" xml:space="preserve">
+    <value>Show fewer</value>
+  </data>
+  <data name="entries.iconPathColor" xml:space="preserve">
+    <value>Path color</value>
+  </data>
+  <data name="entries.iconBackgroundColor" xml:space="preserve">
+    <value>Background color</value>
+  </data>
+  <data name="entries.iconColorDefault" xml:space="preserve">
+    <value>Default theme color</value>
+  </data>
+  <data name="entries.iconColorTransparent" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="entries.placement" xml:space="preserve">
+    <value>Window position</value>
+  </data>
+  <data name="entries.placementNone" xml:space="preserve">
+    <value>Not stored.</value>
+  </data>
+  <data name="entries.placementValue" xml:space="preserve">
+    <value>Left {0}, top {1}, size {2} x {3}, {4}</value>
+  </data>
+  <data name="entries.capture" xml:space="preserve">
+    <value>Take position from an open window…</value>
+  </data>
+  <data name="entries.clearPlacement" xml:space="preserve">
+    <value>Clear position</value>
+  </data>
+  <data name="entries.noWindows" xml:space="preserve">
+    <value>No suitable window is open.</value>
+  </data>
+  <data name="entries.preview" xml:space="preserve">
+    <value>What will run:</value>
+  </data>
+  <data name="entries.reviewTitle" xml:space="preserve">
+    <value>Review required</value>
+  </data>
+  <data name="entries.reviewMessage" xml:space="preserve">
+    <value>This entry came from an import. It cannot run until you have checked what it starts.</value>
+  </data>
+  <data name="entries.reviewAllow" xml:space="preserve">
+    <value>Review and allow</value>
+  </data>
+  <data name="entries.reviewSaveFirst" xml:space="preserve">
+    <value>Save or revert your changes first, so the review applies to what is stored.</value>
+  </data>
+  <data name="entries.reviewBody" xml:space="preserve">
+    <value>Allow "{0}" to run? Check the target and arguments below.</value>
+  </data>
+  <data name="entries.empty" xml:space="preserve">
+    <value>Select an entry to edit it.</value>
+  </data>
+  <data name="io.title" xml:space="preserve">
+    <value>Import and export</value>
+  </data>
+  <data name="io.export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="io.exportNote" xml:space="preserve">
+    <value>Exports workspaces and entries as a JSON file you can share or keep as a backup.</value>
+  </data>
+  <data name="io.stripBindings" xml:space="preserve">
+    <value>Leave out desktop bindings (recommended: they only fit this PC)</value>
+  </data>
+  <data name="io.stripHints" xml:space="preserve">
+    <value>Leave out account suggestions</value>
+  </data>
+  <data name="io.exportButton" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="io.fileType" xml:space="preserve">
+    <value>Tavi settings</value>
+  </data>
+  <data name="io.exported" xml:space="preserve">
+    <value>Export written.</value>
+  </data>
+  <data name="io.reviewBeforeSharing" xml:space="preserve">
+    <value>Before you share this file, check these entries:</value>
+  </data>
+  <data name="io.reason.localPath" xml:space="preserve">
+    <value>local path</value>
+  </data>
+  <data name="io.reason.usernameHint" xml:space="preserve">
+    <value>account suggestion</value>
+  </data>
+  <data name="io.import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="io.importNote" xml:space="preserve">
+    <value>Imported entries never start by themselves. Programs, scripts, shortcuts and files must be reviewed before they can run.</value>
+  </data>
+  <data name="io.choose" xml:space="preserve">
+    <value>Choose file…</value>
+  </data>
+  <data name="io.invalid" xml:space="preserve">
+    <value>This file cannot be imported.</value>
+  </data>
+  <data name="io.tooLarge" xml:space="preserve">
+    <value>The file is larger than 4 MiB and was not read.</value>
+  </data>
+  <data name="io.previewOk" xml:space="preserve">
+    <value>Valid file with {0} entries; {1} need review before they can run.</value>
+  </data>
+  <data name="io.reviewNote" xml:space="preserve">
+    <value>Imported entries are marked "needs review" and stay inactive until you allow them.</value>
+  </data>
+  <data name="io.merge" xml:space="preserve">
+    <value>Add to my current settings</value>
+  </data>
+  <data name="io.replace" xml:space="preserve">
+    <value>Replace my settings</value>
+  </data>
+  <data name="io.replaceBody" xml:space="preserve">
+    <value>All workspaces and entries are replaced by the file. Your current settings are backed up first. Dock settings stay as they are.</value>
+  </data>
+  <data name="io.apply" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="io.imported" xml:space="preserve">
+    <value>Import finished.</value>
+  </data>
+  <data name="io.importedReview" xml:space="preserve">
+    <value>{0} entries need review in Settings before they can run.</value>
+  </data>
+  <data name="io.backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="io.backupButton" xml:space="preserve">
+    <value>Back up current settings now</value>
+  </data>
+  <data name="io.backedUp" xml:space="preserve">
+    <value>Backup created.</value>
+  </data>
+  <data name="diag.title" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="diag.note" xml:space="preserve">
+    <value>What Tavi detected on this PC. The report contains no names, paths or window titles and can be shared.</value>
+  </data>
+  <data name="diag.refresh" xml:space="preserve">
+    <value>Re-read desktops</value>
+  </data>
+  <data name="diag.copy" xml:space="preserve">
+    <value>Copy report</value>
+  </data>
+  <data name="diag.logs" xml:space="preserve">
+    <value>Open log folder</value>
+  </data>
+  <data name="menu.moveTo" xml:space="preserve">
+    <value>Move to…</value>
+  </data>
+  <data name="menu.copyTo" xml:space="preserve">
+    <value>Copy to…</value>
+  </data>
+  <data name="drop.moveHere" xml:space="preserve">
+    <value>Move here</value>
+  </data>
+  <data name="popup.closeWindow" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="window.closeDenied" xml:space="preserve">
+    <value>Windows did not allow closing the window (higher privileges required).</value>
+  </data>
+  <data name="window.systemMenuDenied" xml:space="preserve">
+    <value>Windows did not allow that program's menu command (higher privileges required).</value>
+  </data>
+  <data name="window.noSystemMenu" xml:space="preserve">
+    <value>This program has no system menu.</value>
+  </data>
+  <data name="ws.iconReset" xml:space="preserve">
+    <value>Reset to default</value>
+  </data>
+  <data name="entries.iconModeFile" xml:space="preserve">
+    <value>Icon from file (.exe / .dll / .ico)</value>
+  </data>
+  <data name="entries.iconFile" xml:space="preserve">
+    <value>Icon source file</value>
+  </data>
+  <data name="entries.iconFileEmpty" xml:space="preserve">
+    <value>No icons found in this file.</value>
+  </data>
+</root>

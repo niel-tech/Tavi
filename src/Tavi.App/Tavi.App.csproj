@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tavi: WinUI 3, unpackaged and self-contained (docs/compatibility.md). Presentation only; behaviour lives in
+       Tavi.Application, native calls in Tavi.Windows. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>Tavi.App</RootNamespace>
+    <AssemblyName>Tavi</AssemblyName>
+    <UseWinUI>true</UseWinUI>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- Single-file publish embeds resources.pri. The app stays unpackaged; this only turns on the PRI tooling. -->
+    <EnableMsixTooling Condition="'$(PublishSingleFile)' == 'true'">true</EnableMsixTooling>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Tavi.ico</ApplicationIcon>
+    <!-- Single-instance and activation checks must run before XAML starts, so Program.Main is ours. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Base" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tavi.Application\Tavi.Application.csproj" />
+    <ProjectReference Include="..\Tavi.Windows\Tavi.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Tavi.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- WinUI puts App.xbf, the page XBFs (Dock\, Popup\, Settings\) and Tavi.pri into the build folder, but dotnet publish does
+       not pick them up, and the app cannot start without them (XamlParseException). Add exactly these outputs to the publish
+       list; the WinAppSDK runtime files are already published by the SDK. -->
+  <Target Name="TaviPublishWinUiOutputs" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <_TaviWinUiPublishOutput Include="$(OutDir)**\*.xbf" />
+      <!-- Single-file publish already embeds the PRI through EnableMsixTooling. Adding it again collides (NETSDK1152). -->
+      <_TaviWinUiPublishOutput Include="$(OutDir)$(TargetName).pri" Condition="'$(PublishSingleFile)' != 'true'" />
+      <ResolvedFileToPublish Include="@(_TaviWinUiPublishOutput)" RelativePath="%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

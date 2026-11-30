@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "settings.schema.json",
+  "title": "Tavi settings, schema version 1",
+  "description": "Structure only. Cross-entry rules (unique ids, nesting depth <= 8, <= 2000 entries, kind/mode/target combinations, file <= 4 MiB) are enforced by Tavi.Core.Validation.ConfigValidator. The file never contains secrets, HWND or PID.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "dock": { "$ref": "#/$defs/dock" },
+    "language": { "enum": ["system", "en", "de"] },
+    "globalPins": { "type": "array", "items": { "$ref": "#/$defs/pin" } },
+    "workspaces": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/workspace" } }
+  },
+  "$defs": {
+    "dock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["supplementary", "primary", "taskbarHidden"] },
+        "placement": { "enum": ["bottomCenter", "leftCenter", "rightCenter"] },
+        "reserveSpace": { "type": "boolean" },
+        "iconSizeDip": { "type": "integer", "minimum": 16, "maximum": 96 },
+        "bottomGapDip": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "theme": { "enum": ["system", "light", "dark"] }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "nativeDesktopId": { "type": ["string", "null"], "format": "uuid", "description": "Local binding; removed from exports." },
+        "autoStartOnFirstActivation": { "type": "boolean" },
+        "pins": { "type": "array", "items": { "$ref": "#/$defs/pin" } }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height", "state"],
+      "properties": {
+        "monitorDevice": { "type": ["string", "null"] },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 20000 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 20000 },
+        "state": { "enum": ["normal", "maximized"] }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "kind": { "enum": ["group", "executable", "folder", "file", "shortcut", "url", "script", "rdp"] },
+        "name": { "type": "string", "maxLength": 200 },
+        "target": { "type": "string", "maxLength": 4096 },
+        "arguments": { "type": "array", "maxItems": 64, "items": { "type": "string", "maxLength": 8192 } },
+        "workingDirectory": { "type": "string", "maxLength": 4096 },
+        "launchMode": { "enum": ["normal", "elevated", "otherUser", "networkOnly"] },
+        "usernameHint": { "type": "string", "maxLength": 256, "description": "DOMAIN\\user or UPN. Never a password." },
+        "autoStart": { "type": "boolean" },
+        "iconPath": { "type": "string", "maxLength": 4096 },
+        "placement": { "$ref": "#/$defs/placement" },
+        "reviewState": { "enum": ["trusted", "needsReview"] },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/pin" } }
+      }
+    }
+  }
+}

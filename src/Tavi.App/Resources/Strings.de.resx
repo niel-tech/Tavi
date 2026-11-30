@@ -1,0 +1,777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="common.cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="common.ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="common.save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="common.revert" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="error.generic" xml:space="preserve">
+    <value>Es ist ein Fehler aufgetreten. Es wurde nichts geändert.</value>
+  </data>
+  <data name="settings.title" xml:space="preserve">
+    <value>Tavi-Einstellungen</value>
+  </data>
+  <data name="nav.workspaces" xml:space="preserve">
+    <value>Arbeitsbereiche</value>
+  </data>
+  <data name="nav.entries" xml:space="preserve">
+    <value>Einträge</value>
+  </data>
+  <data name="nav.dock" xml:space="preserve">
+    <value>Dock</value>
+  </data>
+  <data name="nav.importExport" xml:space="preserve">
+    <value>Import und Export</value>
+  </data>
+  <data name="nav.diagnostics" xml:space="preserve">
+    <value>Diagnose</value>
+  </data>
+  <data name="state.needsRecovery" xml:space="preserve">
+    <value>Die Einstellungsdatei ist nicht benutzbar</value>
+  </data>
+  <data name="state.needsRecoveryBody" xml:space="preserve">
+    <value>Es wurde nichts überschrieben. Stellen Sie die letzte Sicherung wieder her oder beginnen Sie mit leeren Einstellungen; die beschädigte Datei bleibt unter neuem Namen erhalten.</value>
+  </data>
+  <data name="state.readOnly" xml:space="preserve">
+    <value>Einstellungen sind schreibgeschützt</value>
+  </data>
+  <data name="state.readOnlyBody" xml:space="preserve">
+    <value>Eine andere Tavi-Instanz verwendet die Einstellungsdatei. Änderungen sind in dieser Instanz deaktiviert.</value>
+  </data>
+  <data name="state.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="state.Maximized" xml:space="preserve">
+    <value>Maximiert</value>
+  </data>
+  <data name="dock.global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="dock.settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="dock.openWindows" xml:space="preserve">
+    <value>Offene Fenster ({0})</value>
+  </data>
+  <data name="dock.needsReview" xml:space="preserve">
+    <value>muss vor dem Start geprüft werden</value>
+  </data>
+  <data name="dock.title" xml:space="preserve">
+    <value>Dock</value>
+  </data>
+  <data name="dock.moveLeft" xml:space="preserve">
+    <value>Dock links anheften</value>
+  </data>
+  <data name="dock.moveRight" xml:space="preserve">
+    <value>Dock rechts anheften</value>
+  </data>
+  <data name="dock.moveBottom" xml:space="preserve">
+    <value>Dock unten anheften</value>
+  </data>
+  <data name="dock.mode" xml:space="preserve">
+    <value>Anzeigemodus</value>
+  </data>
+  <data name="dock.mode.supplementary" xml:space="preserve">
+    <value>Ergänzend: Das Dock schwebt über der Windows-Taskleiste</value>
+  </data>
+  <data name="dock.mode.primary" xml:space="preserve">
+    <value>Sekundär: Links neben den Einstellungen listet eine Schaltfläche jedes offene Programm dieses Desktops (benötigt eine automatisch ausgeblendete Taskleiste)</value>
+  </data>
+  <data name="dock.mode.taskbarHidden" xml:space="preserve">
+    <value>Primär: Die Windows-Taskleiste ist ausgeblendet. Das Windows-Symbol zeigt und verbirgt sie. Tavi schaltet dafür die Auto-Hide-Einstellung der Taskleiste um und stellt sie beim Verlassen des Modus wieder her.</value>
+  </data>
+  <data name="dock.taskbar" xml:space="preserve">
+    <value>Windows-Taskleiste ein- oder ausblenden</value>
+  </data>
+  <data name="dock.fallback" xml:space="preserve">
+    <value>Der Modus „Sekundär“ benötigt eine automatisch ausgeblendete Windows-Taskleiste. Bis dahin bleibt das Dock im ergänzenden Modus.</value>
+  </data>
+  <data name="dock.effective" xml:space="preserve">
+    <value>Aktiver Modus: {0}</value>
+  </data>
+  <data name="dock.iconSize" xml:space="preserve">
+    <value>Symbolgröße</value>
+  </data>
+  <data name="dock.iconSizeValue" xml:space="preserve">
+    <value>Symbolgröße: {0} px (geräteunabhängig)</value>
+  </data>
+  <data name="dock.bottomGap" xml:space="preserve">
+    <value>Abstand zur Taskleiste</value>
+  </data>
+  <data name="dock.bottomGapValue" xml:space="preserve">
+    <value>Abstand zur Taskleiste: {0} px (geräteunabhängig)</value>
+  </data>
+  <data name="dock.theme" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="dock.language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="dock.reserve" xml:space="preserve">
+    <value>Bildschirmfläche reservieren</value>
+  </data>
+  <data name="dock.reserveNote" xml:space="preserve">
+    <value>In dieser Version nicht verfügbar: Das Dock überlagert Fenster, statt den Arbeitsbereich zu verkleinern.</value>
+  </data>
+  <data name="dock.hotkeys" xml:space="preserve">
+    <value>Tastenkürzel: Strg+Alt+D öffnet das Dock als Tastaturmenü, Strg+Alt+T öffnet die Einstellungen. Belegt ein anderes Programm ein Kürzel, nutzen Sie das Tray-Symbol.</value>
+  </data>
+  <data name="theme.System" xml:space="preserve">
+    <value>Windows folgen</value>
+  </data>
+  <data name="theme.Light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="theme.Dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="language.system" xml:space="preserve">
+    <value>Windows folgen</value>
+  </data>
+  <data name="language.en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="language.de" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="kind.Group" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="kind.Executable" xml:space="preserve">
+    <value>Programm</value>
+  </data>
+  <data name="kind.Folder" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="kind.File" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="kind.Shortcut" xml:space="preserve">
+    <value>Verknüpfung</value>
+  </data>
+  <data name="kind.Url" xml:space="preserve">
+    <value>Weblink</value>
+  </data>
+  <data name="kind.Script" xml:space="preserve">
+    <value>PowerShell-Skript</value>
+  </data>
+  <data name="kind.Rdp" xml:space="preserve">
+    <value>Remotedesktop-Datei</value>
+  </data>
+  <data name="mode.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="mode.Elevated" xml:space="preserve">
+    <value>Als Administrator ausführen (UAC)</value>
+  </data>
+  <data name="mode.OtherUser" xml:space="preserve">
+    <value>Als anderer Benutzer ausführen</value>
+  </data>
+  <data name="mode.OtherUserElevated" xml:space="preserve">
+    <value>Als anderer Benutzer als Administrator (UAC)</value>
+  </data>
+  <data name="mode.NetworkOnly" xml:space="preserve">
+    <value>Nur Netzwerkanmeldedaten</value>
+  </data>
+  <data name="mode.note.elevated" xml:space="preserve">
+    <value>Windows fragt jedes Mal nach Zustimmung. Tavi selbst bleibt ohne erhöhte Rechte.</value>
+  </data>
+  <data name="mode.note.otherUser" xml:space="preserve">
+    <value>Windows fragt jedes Mal nach Konto und Kennwort. Tavi speichert oder protokolliert sie nie.</value>
+  </data>
+  <data name="mode.note.otherUserElevated" xml:space="preserve">
+    <value>Windows fragt nach dem Konto und danach dieses Konto nach der Zustimmung für Administratorrechte. Tavi selbst bleibt ohne erhöhte Rechte und speichert das Kennwort nicht.</value>
+  </data>
+  <data name="mode.note.networkOnly" xml:space="preserve">
+    <value>Das Programm läuft unter Ihrem Konto; nur der Netzwerkzugriff nutzt das eingegebene Konto. Tavi kann nicht prüfen, ob die Netzwerkanmeldung gelungen ist.</value>
+  </data>
+  <data name="popup.search" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="popup.back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="popup.add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="popup.editGroup" xml:space="preserve">
+    <value>Gruppe bearbeiten</value>
+  </data>
+  <data name="popup.group" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="menu.workspaces" xml:space="preserve">
+    <value>Arbeitsbereiche</value>
+  </data>
+  <data name="menu.desktopName" xml:space="preserve">
+    <value>Desktop {0}</value>
+  </data>
+  <data name="menu.globalHint" xml:space="preserve">
+    <value>Nur globale Einträge</value>
+  </data>
+  <data name="menu.noGlobalDesktop" xml:space="preserve">
+    <value>Jeder Desktop gehört bereits zu einem Arbeitsbereich.</value>
+  </data>
+  <data name="menu.unbound" xml:space="preserve">
+    <value>Keinem Desktop zugeordnet. Zuordnung in den Einstellungen.</value>
+  </data>
+  <data name="menu.orphaned" xml:space="preserve">
+    <value>Der zugehörige Desktop existiert nicht mehr. Neu zuordnen in den Einstellungen.</value>
+  </data>
+  <data name="menu.noDesktops" xml:space="preserve">
+    <value>Virtuelle Desktops sind unter dieser Windows-Version nicht verfügbar.</value>
+  </data>
+  <data name="menu.startWorkspace" xml:space="preserve">
+    <value>Programme dieses Arbeitsbereichs starten</value>
+  </data>
+  <data name="menu.noAutoStart" xml:space="preserve">
+    <value>Kein Eintrag ist zum automatischen Start markiert.</value>
+  </data>
+  <data name="menu.cancelStartup" xml:space="preserve">
+    <value>Start abbrechen</value>
+  </data>
+  <data name="menu.adoptDesktop" xml:space="preserve">
+    <value>Arbeitsbereich „{0}“ für diesen Desktop anlegen</value>
+  </data>
+  <data name="menu.settings" xml:space="preserve">
+    <value>Arbeitsbereiche und Einstellungen …</value>
+  </data>
+  <data name="menu.dock" xml:space="preserve">
+    <value>Dock</value>
+  </data>
+  <data name="menu.windows" xml:space="preserve">
+    <value>Fenster</value>
+  </data>
+  <data name="menu.open" xml:space="preserve">
+    <value>Öffnen</value>
+  </data>
+  <data name="menu.newInstance" xml:space="preserve">
+    <value>Neue Instanz starten</value>
+  </data>
+  <data name="menu.runAsAdmin" xml:space="preserve">
+    <value>Als Administrator ausführen</value>
+  </data>
+  <data name="menu.runAsOther" xml:space="preserve">
+    <value>Als anderer Benutzer ausführen …</value>
+  </data>
+  <data name="menu.runAsOtherPlain" xml:space="preserve">
+    <value>Ohne Administratorrechte</value>
+  </data>
+  <data name="menu.runAsOtherAdmin" xml:space="preserve">
+    <value>Als Administrator starten</value>
+  </data>
+  <data name="menu.removeDockShortcut" xml:space="preserve">
+    <value>Schnellzugriff entfernen</value>
+  </data>
+  <data name="menu.pinToWorkspace" xml:space="preserve">
+    <value>In „{0}“ anheften</value>
+  </data>
+  <data name="menu.pinGlobal" xml:space="preserve">
+    <value>Global anheften</value>
+  </data>
+  <data name="menu.pinOpenUnavailable" xml:space="preserve">
+    <value>Programmpfad nicht verfügbar oder Einstellungen schreibgeschützt.</value>
+  </data>
+  <data name="menu.networkOnly" xml:space="preserve">
+    <value>Nur Netzwerkanmeldedaten verwenden …</value>
+  </data>
+  <data name="menu.modeNotForKind" xml:space="preserve">
+    <value>Für diesen Eintragstyp nicht verfügbar</value>
+  </data>
+  <data name="menu.edit" xml:space="preserve">
+    <value>Bearbeiten …</value>
+  </data>
+  <data name="menu.remove" xml:space="preserve">
+    <value>Aus Tavi entfernen …</value>
+  </data>
+  <data name="menu.removeConfirm" xml:space="preserve">
+    <value>„{0}“ aus Tavi entfernen? Das Programm oder die Datei selbst bleibt unverändert.</value>
+  </data>
+  <data name="menu.removeGroupConfirm" xml:space="preserve">
+    <value>Gruppe „{0}“ mit {1} Einträgen aus Tavi entfernen? Auf dem Datenträger wird nichts verändert.</value>
+  </data>
+  <data name="menu.removeYes" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="menu.cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="launch.prefix" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="launch.started" xml:space="preserve">
+    <value>Gestartet.</value>
+  </data>
+  <data name="launch.activated" xml:space="preserve">
+    <value>Vorhandenes Fenster nach vorn geholt.</value>
+  </data>
+  <data name="launch.cancelled" xml:space="preserve">
+    <value>Abgebrochen.</value>
+  </data>
+  <data name="launch.skipped" xml:space="preserve">
+    <value>übersprungen</value>
+  </data>
+  <data name="launch.unverified" xml:space="preserve">
+    <value>Gestartet, das Ergebnis konnte aber nicht überprüft werden.</value>
+  </data>
+  <data name="launch.placementUnverified" xml:space="preserve">
+    <value>Gestartet, aber es wurde kein passendes Fenster zum Positionieren gefunden.</value>
+  </data>
+  <data name="launch.error.InvalidPlan" xml:space="preserve">
+    <value>Dieser Eintrag kann so nicht gestartet werden. Prüfen Sie seine Einstellungen.</value>
+  </data>
+  <data name="launch.error.PathNotFound" xml:space="preserve">
+    <value>Datei oder Ordner wurde nicht gefunden. Möglicherweise ist es offline oder verschoben.</value>
+  </data>
+  <data name="launch.error.AccessDenied" xml:space="preserve">
+    <value>Der Zugriff wurde für das aktuelle Konto verweigert.</value>
+  </data>
+  <data name="launch.error.ForegroundDenied" xml:space="preserve">
+    <value>Windows erlaubt Tavi nicht, dieses Fenster in den Vordergrund zu holen. Das passiert bei Programmen mit Administratorrechten. Wählen Sie das Fenster in der Taskleiste oder mit Alt+Tab aus.</value>
+  </data>
+  <data name="launch.error.IdentityAccessDenied" xml:space="preserve">
+    <value>Das andere Konto konnte das Programm nicht starten. Windows hat den Zugriff verweigert.</value>
+  </data>
+  <data name="launch.error.ElevationRequired" xml:space="preserve">
+    <value>Dieses Programm benötigt Administratorrechte. Verwenden Sie „Als Administrator ausführen“ oder unter „Als anderer Benutzer“ die Option „Als Administrator starten“.</value>
+  </data>
+  <data name="launch.error.CredentialConflict" xml:space="preserve">
+    <value>Windows hat bereits eine Verbindung zu diesem Server mit anderen Anmeldedaten. Trennen Sie diese zuerst.</value>
+  </data>
+  <data name="launch.error.InvalidCredentials" xml:space="preserve">
+    <value>Konto oder Kennwort wurden nicht akzeptiert.</value>
+  </data>
+  <data name="launch.error.SecondaryLogonUnavailable" xml:space="preserve">
+    <value>Windows kann derzeit keine Programme als anderer Benutzer starten (Dienst „Sekundäre Anmeldung“).</value>
+  </data>
+  <data name="launch.error.PolicyDenied" xml:space="preserve">
+    <value>Eine Windows-Richtlinie blockiert dieses Programm.</value>
+  </data>
+  <data name="launch.error.Timeout" xml:space="preserve">
+    <value>Der Vorgang dauerte zu lange und wurde beendet.</value>
+  </data>
+  <data name="launch.error.Cancelled" xml:space="preserve">
+    <value>Abgebrochen.</value>
+  </data>
+  <data name="launch.error.NotReviewed" xml:space="preserve">
+    <value>Dieser importierte Eintrag muss in den Einstellungen geprüft werden, bevor er starten darf. Zum Prüfen klicken.</value>
+  </data>
+  <data name="launch.error.Unknown" xml:space="preserve">
+    <value>Der Eintrag konnte nicht gestartet werden.</value>
+  </data>
+  <data name="launch.nativeCode" xml:space="preserve">
+    <value>(Windows-Fehlercode {0}, 0x{1})</value>
+  </data>
+  <data name="launch.error.None" xml:space="preserve">
+    <value>Der Eintrag konnte nicht gestartet werden.</value>
+  </data>
+  <data name="startup.finishedWithProblems" xml:space="preserve">
+    <value>Start des Arbeitsbereichs beendet: {0} von {1} Einträgen gestartet, {2} benötigen Aufmerksamkeit. Klicken für Details.</value>
+  </data>
+  <data name="drop.addTo" xml:space="preserve">
+    <value>Zu {0} hinzufügen</value>
+  </data>
+  <data name="drop.addGlobal" xml:space="preserve">
+    <value>Zu globalen Einträgen hinzufügen</value>
+  </data>
+  <data name="tray.menu" xml:space="preserve">
+    <value>Dock-Menü öffnen</value>
+  </data>
+  <data name="tray.settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="tray.showDock" xml:space="preserve">
+    <value>Dock anzeigen</value>
+  </data>
+  <data name="tray.restoreBackup" xml:space="preserve">
+    <value>Letzte Sicherung wiederherstellen</value>
+  </data>
+  <data name="tray.startEmpty" xml:space="preserve">
+    <value>Mit leeren Einstellungen beginnen</value>
+  </data>
+  <data name="tray.openLogs" xml:space="preserve">
+    <value>Protokollordner öffnen</value>
+  </data>
+  <data name="tray.exit" xml:space="preserve">
+    <value>Tavi beenden</value>
+  </data>
+  <data name="ws.title" xml:space="preserve">
+    <value>Arbeitsbereiche</value>
+  </data>
+  <data name="ws.add" xml:space="preserve">
+    <value>Arbeitsbereich hinzufügen</value>
+  </data>
+  <data name="ws.remove" xml:space="preserve">
+    <value>Arbeitsbereich entfernen</value>
+  </data>
+  <data name="ws.removeBody" xml:space="preserve">
+    <value>Arbeitsbereich „{0}“ und seine Einträge aus Tavi entfernen? Der Windows-Desktop und seine Fenster bleiben unverändert.</value>
+  </data>
+  <data name="ws.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ws.autoStart" xml:space="preserve">
+    <value>Markierte Einträge beim ersten Öffnen dieses Arbeitsbereichs in einer Sitzung starten</value>
+  </data>
+  <data name="ws.autoStartNote" xml:space="preserve">
+    <value>Standardmäßig aus. Es werden nur Einträge gestartet, die zum automatischen Start markiert sind, einzeln und erst nachdem Sie selbst zu diesem Arbeitsbereich gewechselt haben.</value>
+  </data>
+  <data name="ws.globalNote" xml:space="preserve">
+    <value>Global ist kein Arbeitsbereich. Ein Klick wechselt auf einen Desktop, dem kein Arbeitsbereich zugeordnet ist.</value>
+  </data>
+  <data name="ws.globalStatus" xml:space="preserve">
+    <value>Desktop ohne Arbeitsbereich</value>
+  </data>
+  <data name="ws.dockShortcut" xml:space="preserve">
+    <value>Schnellzugriff im Dock</value>
+  </data>
+  <data name="ws.dockShortcutNote" xml:space="preserve">
+    <value>Ein Klick auf das Symbol rechts neben dem Arbeitsbereich-Schalter wechselt den Desktop. Die Reihenfolge ist die Reihenfolge im Dock.</value>
+  </data>
+  <data name="ws.dockEarlier" xml:space="preserve">
+    <value>Weiter nach links</value>
+  </data>
+  <data name="ws.dockLater" xml:space="preserve">
+    <value>Weiter nach rechts</value>
+  </data>
+  <data name="ws.desktop" xml:space="preserve">
+    <value>Windows-Desktop</value>
+  </data>
+  <data name="ws.desktopChoose" xml:space="preserve">
+    <value>Vorhandener Desktop</value>
+  </data>
+  <data name="ws.bind" xml:space="preserve">
+    <value>An gewählten Desktop binden</value>
+  </data>
+  <data name="ws.unbind" xml:space="preserve">
+    <value>Zuordnung lösen</value>
+  </data>
+  <data name="ws.createDesktop" xml:space="preserve">
+    <value>Neuen Desktop anlegen und binden</value>
+  </data>
+  <data name="ws.switch" xml:space="preserve">
+    <value>Zu diesem Desktop wechseln</value>
+  </data>
+  <data name="ws.removeDesktop" xml:space="preserve">
+    <value>Windows-Desktop entfernen …</value>
+  </data>
+  <data name="ws.removeDesktopBody" xml:space="preserve">
+    <value>Den an „{0}“ gebundenen Windows-Desktop entfernen? Windows verschiebt dessen offene Fenster auf einen Nachbar-Desktop; Tavi schließt keine Programme. Der Arbeitsbereich bleibt erhalten und ist danach nicht mehr gebunden.</value>
+  </data>
+  <data name="ws.unbound" xml:space="preserve">
+    <value>Keinem Desktop zugeordnet</value>
+  </data>
+  <data name="ws.missing" xml:space="preserve">
+    <value>Desktop existiert nicht mehr</value>
+  </data>
+  <data name="ws.current" xml:space="preserve">
+    <value>aktueller Desktop</value>
+  </data>
+  <data name="ws.startup" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="ws.start" xml:space="preserve">
+    <value>Markierte Einträge jetzt starten</value>
+  </data>
+  <data name="ws.cancelStart" xml:space="preserve">
+    <value>Start abbrechen</value>
+  </data>
+  <data name="ws.startNeedsActive" xml:space="preserve">
+    <value>Wechseln Sie zuerst zu diesem Arbeitsbereich. Tavi wechselt nie selbstständig den Desktop.</value>
+  </data>
+  <data name="ws.startProgress" xml:space="preserve">
+    <value>{0} von {1} Einträgen verarbeitet</value>
+  </data>
+  <data name="ws.empty" xml:space="preserve">
+    <value>Noch keine Arbeitsbereiche. Fügen Sie einen hinzu oder übernehmen Sie den aktuellen Desktop über das Dock-Menü.</value>
+  </data>
+  <data name="entries.title" xml:space="preserve">
+    <value>Einträge</value>
+  </data>
+  <data name="entries.scope" xml:space="preserve">
+    <value>Einträge anzeigen von</value>
+  </data>
+  <data name="entries.addFile" xml:space="preserve">
+    <value>Datei oder Programm hinzufügen</value>
+  </data>
+  <data name="entries.addFolder" xml:space="preserve">
+    <value>Ordner hinzufügen</value>
+  </data>
+  <data name="entries.addUrl" xml:space="preserve">
+    <value>Weblink hinzufügen</value>
+  </data>
+  <data name="entries.addGroup" xml:space="preserve">
+    <value>Gruppe hinzufügen</value>
+  </data>
+  <data name="entries.up" xml:space="preserve">
+    <value>Nach oben</value>
+  </data>
+  <data name="entries.down" xml:space="preserve">
+    <value>Nach unten</value>
+  </data>
+  <data name="entries.duplicate" xml:space="preserve">
+    <value>Duplizieren</value>
+  </data>
+  <data name="entries.moveTo" xml:space="preserve">
+    <value>Verschieben nach …</value>
+  </data>
+  <data name="entries.copyTo" xml:space="preserve">
+    <value>Kopieren nach …</value>
+  </data>
+  <data name="entries.remove" xml:space="preserve">
+    <value>Eintrag entfernen</value>
+  </data>
+  <data name="entries.urlHeader" xml:space="preserve">
+    <value>Adresse (http oder https)</value>
+  </data>
+  <data name="entries.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="entries.kind" xml:space="preserve">
+    <value>Typ: {0}</value>
+  </data>
+  <data name="entries.target" xml:space="preserve">
+    <value>Ziel</value>
+  </data>
+  <data name="entries.browse" xml:space="preserve">
+    <value>Durchsuchen …</value>
+  </data>
+  <data name="entries.arguments" xml:space="preserve">
+    <value>Argumente (eines pro Zeile)</value>
+  </data>
+  <data name="entries.workingDirectory" xml:space="preserve">
+    <value>Arbeitsverzeichnis (optional)</value>
+  </data>
+  <data name="entries.mode" xml:space="preserve">
+    <value>Startmodus</value>
+  </data>
+  <data name="entries.usernameHint" xml:space="preserve">
+    <value>Kontovorschlag (DOMÄNE\Benutzer, kein Kennwort)</value>
+  </data>
+  <data name="entries.autoStart" xml:space="preserve">
+    <value>Automatisch mit dem Arbeitsbereich starten</value>
+  </data>
+  <data name="entries.icon" xml:space="preserve">
+    <value>Symboldatei (optional)</value>
+  </data>
+  <data name="entries.iconSection" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="entries.iconMode" xml:space="preserve">
+    <value>Symbolquelle</value>
+  </data>
+  <data name="entries.iconModeDefault" xml:space="preserve">
+    <value>Standard (Programm-/Windows-Icon)</value>
+  </data>
+  <data name="entries.iconModeWindows" xml:space="preserve">
+    <value>Windows-Symbole</value>
+  </data>
+  <data name="entries.iconModeSvg" xml:space="preserve">
+    <value>Eigene SVG-Symbole</value>
+  </data>
+  <data name="entries.iconShowMore" xml:space="preserve">
+    <value>Mehr anzeigen</value>
+  </data>
+  <data name="entries.iconShowLess" xml:space="preserve">
+    <value>Weniger anzeigen</value>
+  </data>
+  <data name="entries.iconPathColor" xml:space="preserve">
+    <value>Pfadfarbe (Path)</value>
+  </data>
+  <data name="entries.iconBackgroundColor" xml:space="preserve">
+    <value>Hintergrundfarbe (Background)</value>
+  </data>
+  <data name="entries.iconColorDefault" xml:space="preserve">
+    <value>Standard-Farbe</value>
+  </data>
+  <data name="entries.iconColorTransparent" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="entries.placement" xml:space="preserve">
+    <value>Fensterposition</value>
+  </data>
+  <data name="entries.placementNone" xml:space="preserve">
+    <value>Nicht gespeichert.</value>
+  </data>
+  <data name="entries.placementValue" xml:space="preserve">
+    <value>Links {0}, oben {1}, Größe {2} x {3}, {4}</value>
+  </data>
+  <data name="entries.capture" xml:space="preserve">
+    <value>Position von offenem Fenster übernehmen …</value>
+  </data>
+  <data name="entries.clearPlacement" xml:space="preserve">
+    <value>Position löschen</value>
+  </data>
+  <data name="entries.noWindows" xml:space="preserve">
+    <value>Kein geeignetes Fenster geöffnet.</value>
+  </data>
+  <data name="entries.preview" xml:space="preserve">
+    <value>Was ausgeführt wird:</value>
+  </data>
+  <data name="entries.reviewTitle" xml:space="preserve">
+    <value>Prüfung erforderlich</value>
+  </data>
+  <data name="entries.reviewMessage" xml:space="preserve">
+    <value>Dieser Eintrag stammt aus einem Import. Er kann erst starten, nachdem Sie geprüft haben, was er ausführt.</value>
+  </data>
+  <data name="entries.reviewAllow" xml:space="preserve">
+    <value>Prüfen und erlauben</value>
+  </data>
+  <data name="entries.reviewSaveFirst" xml:space="preserve">
+    <value>Speichern oder verwerfen Sie zuerst Ihre Änderungen, damit die Prüfung für das Gespeicherte gilt.</value>
+  </data>
+  <data name="entries.reviewBody" xml:space="preserve">
+    <value>„{0}“ zur Ausführung freigeben? Prüfen Sie Ziel und Argumente unten.</value>
+  </data>
+  <data name="entries.empty" xml:space="preserve">
+    <value>Wählen Sie einen Eintrag zum Bearbeiten.</value>
+  </data>
+  <data name="io.title" xml:space="preserve">
+    <value>Import und Export</value>
+  </data>
+  <data name="io.export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="io.exportNote" xml:space="preserve">
+    <value>Exportiert Arbeitsbereiche und Einträge als JSON-Datei zum Weitergeben oder als Sicherung.</value>
+  </data>
+  <data name="io.stripBindings" xml:space="preserve">
+    <value>Desktop-Zuordnungen weglassen (empfohlen: sie passen nur zu diesem PC)</value>
+  </data>
+  <data name="io.stripHints" xml:space="preserve">
+    <value>Kontovorschläge weglassen</value>
+  </data>
+  <data name="io.exportButton" xml:space="preserve">
+    <value>Exportieren …</value>
+  </data>
+  <data name="io.fileType" xml:space="preserve">
+    <value>Tavi-Einstellungen</value>
+  </data>
+  <data name="io.exported" xml:space="preserve">
+    <value>Export geschrieben.</value>
+  </data>
+  <data name="io.reviewBeforeSharing" xml:space="preserve">
+    <value>Prüfen Sie vor dem Weitergeben dieser Datei diese Einträge:</value>
+  </data>
+  <data name="io.reason.localPath" xml:space="preserve">
+    <value>lokaler Pfad</value>
+  </data>
+  <data name="io.reason.usernameHint" xml:space="preserve">
+    <value>Kontovorschlag</value>
+  </data>
+  <data name="io.import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="io.importNote" xml:space="preserve">
+    <value>Importierte Einträge starten nie von selbst. Programme, Skripte, Verknüpfungen und Dateien müssen vor dem Start geprüft werden.</value>
+  </data>
+  <data name="io.choose" xml:space="preserve">
+    <value>Datei wählen …</value>
+  </data>
+  <data name="io.invalid" xml:space="preserve">
+    <value>Diese Datei kann nicht importiert werden.</value>
+  </data>
+  <data name="io.tooLarge" xml:space="preserve">
+    <value>Die Datei ist größer als 4 MiB und wurde nicht gelesen.</value>
+  </data>
+  <data name="io.previewOk" xml:space="preserve">
+    <value>Gültige Datei mit {0} Einträgen; {1} müssen vor dem Start geprüft werden.</value>
+  </data>
+  <data name="io.reviewNote" xml:space="preserve">
+    <value>Importierte Einträge sind als „Prüfung erforderlich“ markiert und bleiben inaktiv, bis Sie sie freigeben.</value>
+  </data>
+  <data name="io.merge" xml:space="preserve">
+    <value>Zu meinen aktuellen Einstellungen hinzufügen</value>
+  </data>
+  <data name="io.replace" xml:space="preserve">
+    <value>Meine Einstellungen ersetzen</value>
+  </data>
+  <data name="io.replaceBody" xml:space="preserve">
+    <value>Alle Arbeitsbereiche und Einträge werden durch die Datei ersetzt. Ihre aktuellen Einstellungen werden vorher gesichert. Die Dock-Einstellungen bleiben unverändert.</value>
+  </data>
+  <data name="io.apply" xml:space="preserve">
+    <value>Importieren</value>
+  </data>
+  <data name="io.imported" xml:space="preserve">
+    <value>Import abgeschlossen.</value>
+  </data>
+  <data name="io.importedReview" xml:space="preserve">
+    <value>{0} Einträge müssen in den Einstellungen geprüft werden, bevor sie starten können.</value>
+  </data>
+  <data name="io.backup" xml:space="preserve">
+    <value>Sicherung</value>
+  </data>
+  <data name="io.backupButton" xml:space="preserve">
+    <value>Aktuelle Einstellungen jetzt sichern</value>
+  </data>
+  <data name="io.backedUp" xml:space="preserve">
+    <value>Sicherung erstellt.</value>
+  </data>
+  <data name="diag.title" xml:space="preserve">
+    <value>Diagnose</value>
+  </data>
+  <data name="diag.note" xml:space="preserve">
+    <value>Was Tavi auf diesem PC erkannt hat. Der Bericht enthält keine Namen, Pfade oder Fenstertitel und kann weitergegeben werden.</value>
+  </data>
+  <data name="diag.refresh" xml:space="preserve">
+    <value>Desktops neu einlesen</value>
+  </data>
+  <data name="diag.copy" xml:space="preserve">
+    <value>Bericht kopieren</value>
+  </data>
+  <data name="diag.logs" xml:space="preserve">
+    <value>Protokollordner öffnen</value>
+  </data>
+  <data name="menu.moveTo" xml:space="preserve">
+    <value>Verschieben nach …</value>
+  </data>
+  <data name="menu.copyTo" xml:space="preserve">
+    <value>Kopieren nach …</value>
+  </data>
+  <data name="drop.moveHere" xml:space="preserve">
+    <value>Hierher verschieben</value>
+  </data>
+  <data name="popup.closeWindow" xml:space="preserve">
+    <value>Fenster schließen</value>
+  </data>
+  <data name="window.closeDenied" xml:space="preserve">
+    <value>Das Fenster konnte nicht geschlossen werden (höhere Rechte erforderlich).</value>
+  </data>
+  <data name="window.systemMenuDenied" xml:space="preserve">
+    <value>Windows hat den Befehl im Menü dieses Programms nicht zugelassen (höhere Rechte erforderlich).</value>
+  </data>
+  <data name="window.noSystemMenu" xml:space="preserve">
+    <value>Dieses Programm hat kein Systemmenü.</value>
+  </data>
+  <data name="ws.iconReset" xml:space="preserve">
+    <value>Standard wiederherstellen</value>
+  </data>
+  <data name="entries.iconModeFile" xml:space="preserve">
+    <value>Symbol aus Datei (.exe / .dll / .ico)</value>
+  </data>
+  <data name="entries.iconFile" xml:space="preserve">
+    <value>Symboldatei</value>
+  </data>
+  <data name="entries.iconFileEmpty" xml:space="preserve">
+    <value>Keine Symbole in dieser Datei gefunden.</value>
+  </data>
+</root>

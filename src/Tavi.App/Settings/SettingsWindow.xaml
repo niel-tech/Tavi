@@ -1,0 +1,30 @@
+<Window
+    x:Class="Tavi.App.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Root" Loaded="OnLoaded">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <InfoBar x:Name="StateBar" Grid.Row="0" IsOpen="False" IsClosable="False" Severity="Warning">
+            <StackPanel x:Name="RecoveryActions" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                <Button x:Name="RestoreButton" Click="OnRestore" />
+                <Button x:Name="EmptyButton" Click="OnStartEmpty" />
+            </StackPanel>
+        </InfoBar>
+
+        <NavigationView x:Name="Nav" Grid.Row="1" PaneDisplayMode="Left" OpenPaneLength="220"
+                        IsBackButtonVisible="Collapsed" IsSettingsVisible="False" SelectionChanged="OnNavChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:Name="WorkspacesItem" Tag="Workspaces" />
+                <NavigationViewItem x:Name="EntriesItem" Tag="Entries" />
+                <NavigationViewItem x:Name="DockItem" Tag="Dock" />
+                <NavigationViewItem x:Name="IoItem" Tag="ImportExport" />
+                <NavigationViewItem x:Name="DiagItem" Tag="Diagnostics" />
+            </NavigationView.MenuItems>
+            <ContentControl x:Name="Host" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsTabStop="False" />
+        </NavigationView>
+    </Grid>
+</Window>

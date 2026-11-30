@@ -1,0 +1,142 @@
+<UserControl
+    x:Class="Tavi.App.EntriesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Tavi.App">
+    <Grid Padding="24" ColumnSpacing="20" RowSpacing="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="PageTitle" Grid.ColumnSpan="2" Style="{StaticResource TitleTextBlockStyle}" />
+        <InfoBar x:Name="ErrorBar" Grid.Row="1" Grid.ColumnSpan="2" Severity="Error" IsOpen="False" />
+
+        <ComboBox x:Name="ScopeBox" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Stretch" SelectionChanged="OnScopeChanged" />
+        <StackPanel x:Name="Toolbar" Grid.Row="3" Grid.Column="0" Orientation="Horizontal" Spacing="4">
+            <!-- Compact padding so all 10 toolbar buttons (including RemoveButton) fit within the 380 DIP column without clipping. -->
+            <StackPanel.Resources>
+                <Style TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                    <Setter Property="Padding" Value="8,6" />
+                    <Setter Property="MinWidth" Value="0" />
+                </Style>
+            </StackPanel.Resources>
+            <Button x:Name="AddFileButton" Click="OnAddFile"><FontIcon Glyph="&#xE8A5;" FontSize="14" /></Button>
+            <Button x:Name="AddFolderButton" Click="OnAddFolder"><FontIcon Glyph="&#xE8B7;" FontSize="14" /></Button>
+            <Button x:Name="AddUrlButton" Click="OnAddUrl"><FontIcon Glyph="&#xE774;" FontSize="14" /></Button>
+            <Button x:Name="AddGroupButton" Click="OnAddGroup"><FontIcon Glyph="&#xE8F1;" FontSize="14" /></Button>
+            <Button x:Name="UpButton" Click="OnUp"><FontIcon Glyph="&#xE74A;" FontSize="14" /></Button>
+            <Button x:Name="DownButton" Click="OnDown"><FontIcon Glyph="&#xE74B;" FontSize="14" /></Button>
+            <Button x:Name="CopyButton" Click="OnDuplicate"><FontIcon Glyph="&#xE8C8;" FontSize="14" /></Button>
+            <Button x:Name="MoveButton"><FontIcon Glyph="&#xE8DE;" FontSize="14" /></Button>
+            <Button x:Name="CopyToButton"><FontIcon Glyph="&#xF413;" FontSize="14" /></Button>
+            <Button x:Name="RemoveButton" Click="OnRemove"><FontIcon Glyph="&#xE74D;" FontSize="14" /></Button>
+        </StackPanel>
+
+        <TreeView x:Name="Tree" Grid.Row="4" Grid.Column="0" SelectionMode="Single"
+                  CanDragItems="True" CanReorderItems="True" AllowDrop="True"
+                  SelectionChanged="OnTreeSelectionChanged" DragItemsCompleted="OnDragCompleted">
+            <!-- Without a template the item shows the TreeViewNode itself. The row is the node's Content (a UIElement built in code). -->
+            <TreeView.ItemTemplate>
+                <DataTemplate>
+                    <ContentPresenter Content="{Binding Content}" />
+                </DataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
+
+        <Grid x:Name="EditorHost" Grid.Row="2" Grid.RowSpan="3" Grid.Column="1" RowSpacing="10" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ScrollViewer Grid.Row="0">
+                <StackPanel x:Name="Editor" Spacing="12" MaxWidth="640" HorizontalAlignment="Left">
+                    <TextBox x:Name="NameBox" TextChanged="OnEdited" KeyDown="OnNameKeyDown" MaxLength="200" />
+                <TextBlock x:Name="KindText" Opacity="0.7" />
+                <Grid x:Name="TargetRow" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TargetBox" TextChanged="OnEdited" />
+                    <Button x:Name="BrowseButton" Grid.Column="1" VerticalAlignment="Bottom" Click="OnBrowse" />
+                </Grid>
+                <TextBox x:Name="ArgsBox" AcceptsReturn="True" TextWrapping="NoWrap" MinHeight="72" MaxHeight="160" TextChanged="OnEdited" />
+                <TextBox x:Name="WorkDirBox" TextChanged="OnEdited" />
+                <ComboBox x:Name="ModeBox" MinWidth="280" SelectionChanged="OnEdited" />
+                <TextBlock x:Name="ModeNote" TextWrapping="Wrap" Opacity="0.7" />
+                <TextBox x:Name="HintBox" TextChanged="OnEdited" MaxLength="256" />
+                <CheckBox x:Name="AutoStartBox" Click="OnEdited" />
+                <StackPanel x:Name="IconPanel" Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <Border Width="40" Height="40" CornerRadius="8" Background="{ThemeResource SubtleFillColorSecondaryBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+                            <Grid x:Name="IconPreview" Width="32" Height="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock x:Name="IconHeader" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ComboBox x:Name="IconKindBox" MinWidth="280" SelectionChanged="OnIconKindChanged" />
+                    <TextBox x:Name="IconBox" TextChanged="OnEdited" />
+                    <StackPanel x:Name="IconPickerPanel" Spacing="8" Visibility="Collapsed">
+                        <StackPanel x:Name="IconSuggestionsPanel" Spacing="6" />
+                        <Button x:Name="IconMoreButton" Click="OnToggleMoreIcons" HorizontalAlignment="Left" />
+                    </StackPanel>
+                    <StackPanel x:Name="FileIconPanel" Spacing="8" Visibility="Collapsed">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="IconFileBox" TextChanged="OnIconFileChanged" />
+                            <Button x:Name="BrowseIconFileButton" Grid.Column="1" VerticalAlignment="Bottom" Click="OnBrowseIconFile" />
+                        </Grid>
+                        <TextBlock x:Name="FileIconsEmptyText" Opacity="0.7" Visibility="Collapsed" />
+                        <StackPanel x:Name="FileIconsGrid" Spacing="6" />
+                    </StackPanel>
+                    <StackPanel x:Name="SvgColorsPanel" Spacing="8" Visibility="Collapsed">
+                        <TextBlock x:Name="PathColorLabel" Opacity="0.8" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <StackPanel x:Name="PathColorSwatches" Orientation="Horizontal" Spacing="4" />
+                            <TextBox x:Name="PathColorBox" PlaceholderText="#FFFFFF" MaxLength="9" Width="110" TextChanged="OnSvgColorChanged" />
+                        </StackPanel>
+                        <TextBlock x:Name="BgColorLabel" Opacity="0.8" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <StackPanel x:Name="BgColorSwatches" Orientation="Horizontal" Spacing="4" />
+                            <TextBox x:Name="BgColorBox" PlaceholderText="#0078D4" MaxLength="9" Width="110" TextChanged="OnSvgColorChanged" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel x:Name="PlacementPanel" Spacing="6">
+                    <TextBlock x:Name="PlacementHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="PlacementText" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="CaptureButton" />
+                        <Button x:Name="ClearPlacementButton" Click="OnClearPlacement" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock x:Name="PreviewText" TextWrapping="Wrap" IsTextSelectionEnabled="True" FontFamily="Consolas" />
+                <TextBlock x:Name="ValidationText" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+
+                    <InfoBar x:Name="ReviewBar" Severity="Warning" IsOpen="True" IsClosable="False">
+                        <InfoBar.ActionButton>
+                            <Button x:Name="ReviewButton" Click="OnReview" />
+                        </InfoBar.ActionButton>
+                    </InfoBar>
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="SaveButton" Style="{StaticResource AccentButtonStyle}" Click="OnSave" />
+                <Button x:Name="RevertButton" Click="OnRevert" />
+            </StackPanel>
+        </Grid>
+        <TextBlock x:Name="EmptyHint" Grid.Row="2" Grid.RowSpan="3" Grid.Column="1" TextWrapping="Wrap" Opacity="0.7" />
+    </Grid>
+</UserControl>

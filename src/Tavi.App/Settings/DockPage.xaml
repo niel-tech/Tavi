@@ -1,0 +1,27 @@
+<UserControl
+    x:Class="Tavi.App.DockPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="14" MaxWidth="640" HorizontalAlignment="Left">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource TitleTextBlockStyle}" />
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" />
+
+            <RadioButtons x:Name="ModeBox" SelectionChanged="OnModeChanged">
+                <RadioButton x:Name="SupplementaryOption" />
+                <RadioButton x:Name="PrimaryOption" />
+                <RadioButton x:Name="TaskbarHiddenOption" />
+            </RadioButtons>
+            <TextBlock x:Name="ModeStatus" TextWrapping="Wrap" Opacity="0.8" />
+
+            <Slider x:Name="SizeSlider" Minimum="12" Maximum="32" StepFrequency="1" SmallChange="1" LargeChange="4" ValueChanged="OnSliderChanged" />
+            <Slider x:Name="GapSlider" Minimum="0" Maximum="40" StepFrequency="2" SmallChange="2" LargeChange="8" ValueChanged="OnSliderChanged" />
+            <ComboBox x:Name="ThemeBox" MinWidth="280" SelectionChanged="OnThemeChanged" />
+            <ComboBox x:Name="LanguageBox" MinWidth="280" SelectionChanged="OnLanguageChanged" />
+
+            <ToggleSwitch x:Name="ReserveSwitch" IsEnabled="False" />
+            <TextBlock x:Name="ReserveNote" TextWrapping="Wrap" Opacity="0.7" />
+            <TextBlock x:Name="HotkeyNote" TextWrapping="Wrap" Opacity="0.7" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

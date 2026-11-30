@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "dock": {
+    "mode": "supplementary",
+    "placement": "bottomCenter",
+    "reserveSpace": false,
+    "iconSizeDip": 32,
+    "bottomGapDip": 10,
+    "theme": "system"
+  },
+  "language": "system",
+  "globalPins": [
+    {
+      "id": "6f1d3a52-9f43-4c0a-8d44-0f3c8f3b2a01",
+      "kind": "url",
+      "name": "Example site",
+      "target": "https://example.org/",
+      "arguments": [],
+      "launchMode": "normal",
+      "autoStart": false,
+      "reviewState": "trusted"
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "a563b2d5-7f6b-45b8-889a-11459bec9099",
+      "name": "Testing",
+      "autoStartOnFirstActivation": false,
+      "pins": [
+        {
+          "id": "05769cb3-e550-416b-9a2d-0881c86f8177",
+          "kind": "group",
+          "name": "Tools",
+          "arguments": [],
+          "launchMode": "normal",
+          "autoStart": false,
+          "reviewState": "trusted",
+          "children": [
+            {
+              "id": "059a8e0b-0f89-4009-bccd-a66827153b04",
+              "kind": "executable",
+              "name": "Prüf-App 日本",
+              "target": "\\\\server\\share\\Test.exe",
+              "arguments": [ "--mode", "with space" ],
+              "launchMode": "otherUser",
+              "usernameHint": "EXAMPLE\\tester",
+              "autoStart": false,
+              "reviewState": "trusted"
+            },
+            {
+              "id": "9a1c58a7-2e0b-4f43-8b76-2f6a1c0d5e11",
+              "kind": "folder",
+              "name": "Share folder",
+              "target": "\\\\server\\share\\Docs",
+              "arguments": [],
+              "launchMode": "normal",
+              "autoStart": false,
+              "reviewState": "trusted"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
