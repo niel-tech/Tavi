@@ -1,0 +1,42 @@
+Tavi 1.0.0-preview.1 - third-party notices
+
+Tavi itself has no licence file yet: the owner has not selected one. Until it is chosen, the source is not licensed for reuse.
+
+Components shipped in the portable ZIP (versions pinned in Directory.Packages.props and global.json)
+
+1. Microsoft .NET 10 runtime (self-contained publish, 10.0.14)
+   Licence: MIT. Copyright (c) .NET Foundation and Contributors.
+
+2. Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions,
+   Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions,
+   Microsoft.Extensions.Options, Microsoft.Extensions.Primitives (10.0.15)
+   Licence: MIT. Copyright (c) .NET Foundation and Contributors.
+
+3. Microsoft.WindowsAppSDK.WinUI, .Foundation, .InteractiveExperiences, .Base, .Runtime (2.7.0)
+   Licence: Microsoft Software License Terms - Microsoft Windows App SDK (license.txt in each NuGet package).
+
+4. Microsoft.Web.WebView2 (1.0.3719.77, pulled in by the Windows App SDK)
+   Licence: Microsoft WebView2 SDK licence (LICENSE.txt in the NuGet package). Copyright (C) Microsoft Corporation.
+
+Build-time only (not shipped in the ZIP)
+
+- Microsoft.Windows.SDK.BuildTools (10.0.28000.2957), Microsoft.Windows.SDK.BuildTools.MSIX: Windows SDK licence (https://aka.ms/WinSDKLicenseURL).
+
+Test-only packages (not shipped): xunit, xunit.runner.visualstudio, xunit.* (Apache-2.0); Microsoft.NET.Test.Sdk,
+Microsoft.TestPlatform.*, Microsoft.Extensions.TimeProvider.Testing (MIT).
+
+The licence texts above are the ones in the NuGet packages of the pinned versions. They have not been reviewed by a lawyer; the redistribution terms of items 3 and 4 need an explicit review before a public release.
+
+MIT licence text (applies to items 1 and 2)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

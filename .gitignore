@@ -1,0 +1,28 @@
+## Build outputs
+bin/
+obj/
+artifacts/
+publish/
+release/
+*.zip
+installer/bin/
+installer/obj/
+installer/Version.txt
+installer/NetRuntimeFiles.wxs
+
+## IDE / local state
+.vs/
+*.user
+*.suo
+launchSettings.json
+
+## Test results and logs
+TestResults/
+*.log
+*.binlog
+
+## Secrets and local configuration (must never be committed)
+.env
+*.pfx
+*.snk
+appsettings.local.json

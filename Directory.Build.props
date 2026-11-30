@@ -1,0 +1,21 @@
+<Project>
+
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Built-in .NET analyzers at the default level; every warning fails the build. -->
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NuGetAudit>true</NuGetAudit>
+    <!-- Pre-1.0 preview until every mandatory acceptance check in docs/07 has passed on real Windows. -->
+    <Version>1.0.0-preview.1</Version>
+    <Company>niel-tech</Company>
+    <Product>Tavi</Product>
+  </PropertyGroup>
+
+</Project>
