@@ -1,6 +1,6 @@
 # 01 Product scope
 
-Tavi adds a personal dock to Windows 11; it is not a new shell or independent security session. User can choose between a supplementary dock above the native taskbar, a secondary dock floating near the bottom edge when the native taskbar is set to auto-hide, or a primary dock that hides the native taskbar until the user clicks a dock item (Tavi switches the taskbar's auto-hide setting while this mode is active). See chapter 04. Default design: compact, centered, never a visible full-width rectangle.
+Tavi adds a personal dock to Windows 11; it is not a new shell or independent security session. User can choose between a supplementary dock above the native taskbar or a primary dock that hides the native taskbar until the user clicks a dock item (Tavi switches the taskbar's auto-hide setting while this mode is active). The primary mode is offered only on Windows 11 build 22000 or later with a taskbar. See chapter 04. Default design: compact, centered, never a visible full-width rectangle.
 
 ## Workspaces
 

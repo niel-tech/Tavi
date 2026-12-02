@@ -147,7 +147,7 @@ internal static class NativeMethods
     public const int SwShow = 5;
     public const int SwHide = 0, SwShowNormal = 1, SwShowMaximized = 3, SwShowNoActivate = 4, SwRestore = 9, SwShowMinimized = 2, SwShowNa = 8;
     public const uint MonitorDefaultToNearest = 2, MonitorDefaultToPrimary = 1;
-    public const uint WmDpiChanged = 0x02E0, WmDisplayChange = 0x007E, WmSettingChange = 0x001A, WmDestroy = 0x0002, WmPosChanged = 0x0047;
+    public const uint WmDpiChanged = 0x02E0, WmDisplayChange = 0x007E, WmSettingChange = 0x001A, WmDestroy = 0x0002, WmPosChanged = 0x0047, WmEndSession = 0x0016;
     public const uint AbmGetState = 4, AbmGetTaskbarPos = 5, AbmSetState = 10;
     public const uint AbsAutoHide = 0x1;
     public const uint WsPopup = 0x80000000, WsExLayered = 0x80000, WsExTopmost = 0x8, LwaAlpha = 0x2;

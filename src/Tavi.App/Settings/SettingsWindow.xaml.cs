@@ -7,7 +7,7 @@ using Windows.Graphics;
 
 namespace Tavi.App;
 
-/// <summary>Settings shell: navigation, the configuration-status banner and the five pages. Pages never talk to adapters directly.</summary>
+/// <summary>Settings shell: navigation, the configuration-status banner and the six pages. Pages never talk to adapters directly.</summary>
 internal sealed partial class SettingsWindow : Window
 {
     private readonly UiContext _ui;

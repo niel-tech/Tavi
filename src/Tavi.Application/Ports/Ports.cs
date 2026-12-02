@@ -46,6 +46,8 @@ public sealed record DockStatus(
 public interface IDockHost : IDisposable
 {
     DockStatus Status { get; }
+    /// <summary>Build and taskbar checks, probed when the dock attaches. Settings offers a mode only when it is usable.</summary>
+    DockCapabilities Capabilities { get; }
     event EventHandler? StatusChanged;
 
     void Attach(nint hwnd);

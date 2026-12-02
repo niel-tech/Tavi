@@ -9,7 +9,6 @@
 
             <RadioButtons x:Name="ModeBox" SelectionChanged="OnModeChanged">
                 <RadioButton x:Name="SupplementaryOption" />
-                <RadioButton x:Name="PrimaryOption" />
                 <RadioButton x:Name="TaskbarHiddenOption" />
             </RadioButtons>
             <TextBlock x:Name="ModeStatus" TextWrapping="Wrap" Opacity="0.8" />

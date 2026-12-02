@@ -64,6 +64,7 @@ internal sealed partial class DiagnosticsPage : UserControl, ISettingsPage
         var dock = _ui.Services.Dock.Status;
         sb.AppendLine($"Dock: requested {dock.RequestedMode}, effective {dock.EffectiveMode}{(dock.FallbackReason is null ? "" : " (" + dock.FallbackReason + ")")}, visible {dock.Visible}, overflow {dock.Overflow}");
         if (dock.Taskbar is { } tb) sb.AppendLine($"  taskbar: edge {tb.Edge}, auto-hide {tb.AutoHide}");
+        Cap("taskbarHidden", _ui.Services.Dock.Capabilities.TaskbarHidden);
         sb.AppendLine($"  bounds: {dock.Bounds.Width}x{dock.Bounds.Height}");
         if (dock.Message.Length > 0) sb.AppendLine($"  note: {dock.Message}");
         sb.AppendLine();

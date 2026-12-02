@@ -29,8 +29,6 @@ public sealed record DockContent(int ItemCount, int SeparatorCount);
 
 public sealed record DockLayout(
     RectPx Bounds,
-    DockMode EffectiveMode,
-    string? FallbackReason,
     bool Overflow,
     int CornerRadiusPx,
     double Scale);
@@ -57,6 +55,17 @@ public static class DockGeometry
     /// A hidden dock hands the taskbar back, so the user is never left without Start and the tray.
     /// </summary>
     public static bool TaskbarManaged(DockMode mode, bool dockVisible) => mode == DockMode.TaskbarHidden && dockVisible;
+
+    /// <summary>
+    /// The mode that is actually applied. The taskbar-hidden mode needs its capability; without it the dock stays
+    /// supplementary and nothing is changed on the taskbar. The reason is shown in Settings and Diagnostics.
+    /// </summary>
+    public static (DockMode Mode, string? FallbackReason) ResolveMode(DockSettings settings, DockCapabilities capabilities)
+    {
+        if (settings.Mode == DockMode.TaskbarHidden && !capabilities.TaskbarHidden.IsUsable)
+            return (DockMode.Supplementary, capabilities.TaskbarHidden.Reason ?? "The taskbar-hidden mode is not supported here.");
+        return (settings.Mode, null);
+    }
 
     /// <summary>
     /// Whether the taskbar should be hidden now. Auto-hide is then on and the bar is hidden with an edge guard; the user's
@@ -99,20 +108,11 @@ public static class DockGeometry
         return edge is TaskbarEdge.Left or TaskbarEdge.Right ? right - left : bottom - top;
     }
 
+    /// <summary><paramref name="settings"/>.Mode must already be the mode from <see cref="ResolveMode"/>.</summary>
     public static DockLayout Compute(MonitorGeometry monitor, TaskbarInfo taskbar, DockSettings settings, DockContent content)
     {
         var scale = monitor.Dpi / 96.0;
         int Px(double dip) => (int)Math.Ceiling(dip * scale);
-
-        // Secondary needs the user's own auto-hide; otherwise the dock would sit on top of a visible bar. Taskbar-hidden
-        // mode sets auto-hide itself, so it never falls back on the flag it is about to change.
-        var effective = settings.Mode;
-        string? fallback = null;
-        if (settings.Mode == DockMode.Primary && !taskbar.AutoHide)
-        {
-            effective = DockMode.Supplementary;
-            fallback = "TaskbarNotAutoHide";
-        }
 
         var work = monitor.WorkArea;
         var maxWidthPx = Math.Max(Px(CellDip(settings) + (2 * InternalPaddingDip)),
@@ -122,7 +122,7 @@ public static class DockGeometry
         var height = Px(HeightDip(settings));
         var gap = Px(settings.BottomGapDip);
         if (IsVertical(settings.Placement))
-            return PlaceOnSide(monitor, taskbar, settings, content, scale, effective, fallback, gap, Px);
+            return PlaceOnSide(monitor, taskbar, settings, content, scale, gap, Px);
 
         // An auto-hidden bar keeps the work area full-screen and slides over it when revealed. The inset is only the
         // part currently on the monitor, so a hidden bar (a sliver) barely moves the dock and a revealed bar lifts it
@@ -139,17 +139,16 @@ public static class DockGeometry
         var left = monitor.Monitor.Left + ((monitor.Monitor.Width - width) / 2);
         left = Math.Clamp(left, leftLimit, Math.Max(leftLimit, rightLimit - width));
 
-        // Supplementary: above the visible taskbar (work-area bottom). Primary: the auto-hidden taskbar leaves the work
-        // area equal to the monitor, so the monitor edge is used and the native reveal strip stays free below the gap.
-        // Taskbar-hidden: the monitor edge while the bar is hidden; with the bar shown (auto-hide off) it is above it.
-        var bottomEdge = effective == DockMode.Primary || (effective == DockMode.TaskbarHidden && barHidden)
+        // Supplementary: above the visible taskbar (work-area bottom). Taskbar-hidden: the monitor edge while Tavi has the
+        // bar hidden, so the native reveal strip stays free below the gap; with the bar shown (auto-hide off) it is above it.
+        var bottomEdge = settings.Mode == DockMode.TaskbarHidden && barHidden
             ? monitor.Monitor.Bottom
             : work.Bottom;
         if (taskbar.Edge == TaskbarEdge.Bottom)
             bottomEdge = Math.Min(bottomEdge, monitor.Monitor.Bottom - inset);
         var top = bottomEdge - gap - height;
 
-        return new DockLayout(new RectPx(left, top, left + width, top + height), effective, fallback, desired > width, Px(CornerRadiusDip), scale);
+        return new DockLayout(new RectPx(left, top, left + width, top + height), desired > width, Px(CornerRadiusDip), scale);
     }
 
     /// <summary>
@@ -158,7 +157,7 @@ public static class DockGeometry
     /// </summary>
     private static DockLayout PlaceOnSide(
         MonitorGeometry monitor, TaskbarInfo taskbar, DockSettings settings, DockContent content,
-        double scale, DockMode effective, string? fallback, int gap, Func<double, int> px)
+        double scale, int gap, Func<double, int> px)
     {
         var work = monitor.WorkArea;
         var thickness = px(HeightDip(settings));
@@ -178,9 +177,9 @@ public static class DockGeometry
         var top = monitor.Monitor.Top + ((monitor.Monitor.Height - length) / 2);
         top = Math.Clamp(top, topLimit, Math.Max(topLimit, bottomLimit - length));
 
-        // Same edge rule as the bottom dock: supplementary uses the work area (outside a visible taskbar); primary and a
-        // taskbar Tavi has hidden use the monitor edge, then a revealed auto-hidden bar on that edge pushes the dock in.
-        var onMonitorEdge = effective == DockMode.Primary || (effective == DockMode.TaskbarHidden && barHidden);
+        // Same edge rule as the bottom dock: supplementary uses the work area (outside a visible taskbar); a taskbar Tavi
+        // has hidden uses the monitor edge, then a revealed auto-hidden bar on that edge pushes the dock in.
+        var onMonitorEdge = settings.Mode == DockMode.TaskbarHidden && barHidden;
         int left;
         if (settings.Placement == DockPlacement.LeftCenter)
         {
@@ -195,7 +194,7 @@ public static class DockGeometry
             left = edge - gap - thickness;
         }
 
-        return new DockLayout(new RectPx(left, top, left + thickness, top + length), effective, fallback, desired > length, px(CornerRadiusDip), scale);
+        return new DockLayout(new RectPx(left, top, left + thickness, top + length), desired > length, px(CornerRadiusDip), scale);
     }
 
     /// <summary>
@@ -249,31 +248,42 @@ public static class DockGeometry
     }
 
     /// <summary>
-    /// Active workspace badge at the left edge of the work area, vertically centered on the dock. A dock on the left
-    /// leaves no room there, so the badge sits above the capsule (or below it when the top is full). Returns null when
-    /// the dock is so wide that no room remains without overlapping.
+    /// Active workspace badge. A bottom dock keeps it at the left edge of the work area, vertically centered on the dock.
+    /// A left dock puts it in the bottom-left corner and a right dock in the bottom-right corner. If the capsule already
+    /// fills that corner, the badge moves up just clear of it. Returns null when a bottom dock leaves no room beside it.
     /// </summary>
     public static RectPx? WorkspaceBadgeBounds(RectPx dockBounds, RectPx workArea, int desiredWidthPx, int heightPx, double scale, DockPlacement placement = DockPlacement.BottomCenter)
     {
         var margin = (int)Math.Ceiling(OuterMarginDip * scale);
         var gap = (int)Math.Ceiling(HoverBannerGapDip * scale);
-        if (placement == DockPlacement.LeftCenter)
+        if (placement is DockPlacement.LeftCenter or DockPlacement.RightCenter)
         {
-            var width = Math.Clamp(desiredWidthPx, 1, Math.Max(1, workArea.Width - (2 * margin)));
-            var center = dockBounds.Left + (dockBounds.Width / 2);
-            var left = Math.Clamp(center - (width / 2), workArea.Left + margin, Math.Max(workArea.Left + margin, workArea.Right - margin - width));
-            var above = dockBounds.Top - gap - heightPx;
-            if (above >= workArea.Top) return new RectPx(left, above, left + width, above + heightPx);
-            var below = dockBounds.Bottom + gap;
-            if (below + heightPx <= workArea.Bottom) return new RectPx(left, below, left + width, below + heightPx);
-            return null;
+            var maxWidth = Math.Max(1, workArea.Width - (2 * margin));
+            var width = Math.Clamp(desiredWidthPx, 1, maxWidth);
+            var left = placement == DockPlacement.LeftCenter
+                ? workArea.Left + margin
+                : Math.Max(workArea.Left + margin, workArea.Right - margin - width);
+            var top = workArea.Bottom - margin - heightPx;
+            if (top < workArea.Top) return null;
+            var badge = new RectPx(left, top, left + width, top + heightPx);
+            if (!Intersects(badge, dockBounds)) return badge;
+
+            var lifted = dockBounds.Top - gap - heightPx;
+            if (lifted >= workArea.Top) return new RectPx(left, lifted, left + width, lifted + heightPx);
+            left = placement == DockPlacement.LeftCenter
+                ? Math.Min(workArea.Right - margin - width, dockBounds.Right + gap)
+                : Math.Max(workArea.Left + margin, dockBounds.Left - gap - width);
+            return new RectPx(left, top, left + width, top + heightPx);
         }
 
         var edge = workArea.Left + margin;
         var available = dockBounds.Left - gap - edge;
         if (available < (int)Math.Ceiling(48 * scale)) return null;
         var badgeWidth = Math.Clamp(desiredWidthPx, 1, available);
-        var top = dockBounds.Top + ((dockBounds.Height - heightPx) / 2);
-        return new RectPx(edge, top, edge + badgeWidth, top + heightPx);
+        var centered = dockBounds.Top + ((dockBounds.Height - heightPx) / 2);
+        return new RectPx(edge, centered, edge + badgeWidth, centered + heightPx);
     }
+
+    private static bool Intersects(RectPx a, RectPx b) =>
+        a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
 }

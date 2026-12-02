@@ -38,7 +38,6 @@ internal sealed partial class DockPage : UserControl, ISettingsPage
         PageTitle.Text = Loc.Get("dock.title");
         ModeBox.Header = Loc.Get("dock.mode");
         SupplementaryOption.Content = Loc.Get("dock.mode.supplementary");
-        PrimaryOption.Content = Loc.Get("dock.mode.primary");
         TaskbarHiddenOption.Content = Loc.Get("dock.mode.taskbarHidden");
         SizeSlider.Header = Loc.Get("dock.iconSize");
         GapSlider.Header = Loc.Get("dock.bottomGap");
@@ -67,6 +66,8 @@ internal sealed partial class DockPage : UserControl, ISettingsPage
             var dock = state.Config.Dock;
             var canSave = state.CanSave;
             ModeBox.SelectedIndex = ModeIndex(dock.Mode);
+            // Offered only where the dock has checked the taskbar mode; the reason is in Diagnostics and the status line.
+            TaskbarHiddenOption.IsEnabled = canSave && _ui.Services.Dock.Capabilities.TaskbarHidden.IsUsable;
             SizeSlider.Value = Math.Clamp(dock.IconSizeDip, (int)SizeSlider.Minimum, (int)SizeSlider.Maximum);
             GapSlider.Value = dock.BottomGapDip;
             ThemeBox.SelectedItem = ThemeBox.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (ThemeSetting)i.Tag == dock.Theme);
@@ -95,16 +96,15 @@ internal sealed partial class DockPage : UserControl, ISettingsPage
     private async void OnModeChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_updating || _ui is null) return;
-        var mode = ModeBox.SelectedIndex switch { 1 => DockMode.Primary, 2 => DockMode.TaskbarHidden, _ => DockMode.Supplementary };
-        await CommitAsync(c => c with { Dock = c.Dock with { Mode = mode } });
+        var mode = ModeBox.SelectedIndex == 1 ? DockMode.TaskbarHidden : DockMode.Supplementary;
+        await CommitAsync(c => c with { Dock = c.Dock.WithMode(mode) });
     }
 
-    // Radio order and resource keys follow the user-facing names: 0 Ergänzend, 1 Sekundär (shared icon), 2 Primär (taskbar hidden).
-    private static int ModeIndex(DockMode mode) => mode switch { DockMode.Primary => 1, DockMode.TaskbarHidden => 2, _ => 0 };
+    // Radio order follows the user-facing names: 0 Ergänzend, 1 Primär (taskbar hidden).
+    private static int ModeIndex(DockMode mode) => mode == DockMode.TaskbarHidden ? 1 : 0;
 
     private static string ModeKey(DockMode mode) => mode switch
     {
-        DockMode.Primary => "primary",
         DockMode.TaskbarHidden => "taskbarHidden",
         _ => "supplementary",
     };

@@ -93,17 +93,14 @@
   <data name="dock.mode.supplementary" xml:space="preserve">
     <value>Ergänzend: Das Dock schwebt über der Windows-Taskleiste</value>
   </data>
-  <data name="dock.mode.primary" xml:space="preserve">
-    <value>Sekundär: Links neben den Einstellungen listet eine Schaltfläche jedes offene Programm dieses Desktops (benötigt eine automatisch ausgeblendete Taskleiste)</value>
-  </data>
   <data name="dock.mode.taskbarHidden" xml:space="preserve">
-    <value>Primär: Die Windows-Taskleiste ist ausgeblendet. Das Windows-Symbol zeigt und verbirgt sie. Tavi schaltet dafür die Auto-Hide-Einstellung der Taskleiste um und stellt sie beim Verlassen des Modus wieder her.</value>
+    <value>Primär: Tavi blendet die Windows-Taskleiste automatisch aus, das Dock sitzt unten. Das Windows-Symbol zeigt und verbirgt sie. Beim Verlassen des Modus stellt Tavi die Auto-Hide-Einstellung der Taskleiste wieder her.</value>
   </data>
   <data name="dock.taskbar" xml:space="preserve">
     <value>Windows-Taskleiste ein- oder ausblenden</value>
   </data>
   <data name="dock.fallback" xml:space="preserve">
-    <value>Der Modus „Sekundär“ benötigt eine automatisch ausgeblendete Windows-Taskleiste. Bis dahin bleibt das Dock im ergänzenden Modus.</value>
+    <value>Der Modus „Primär“ ist auf diesem System nicht verfügbar. Das Dock bleibt im Modus „Ergänzend“; die Diagnose nennt den Grund.</value>
   </data>
   <data name="dock.effective" xml:space="preserve">
     <value>Aktiver Modus: {0}</value>

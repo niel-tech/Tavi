@@ -64,7 +64,7 @@ public sealed class DockHostTests : IDisposable
         Assert.True(rect.Right - rect.Left < geo.Monitor.Width / 2, "the dock must be a small capsule, not a full-width bar");
         var scale = geo.Dpi / 96.0;
         // Supplementary mode: bottom edge sits the configured gap above the work area (monitor edge only in the auto-hide modes).
-        var bottomEdge = status.EffectiveMode is DockMode.Primary or DockMode.TaskbarHidden ? geo.Monitor.Bottom : geo.WorkArea.Bottom;
+        var bottomEdge = status.EffectiveMode == DockMode.TaskbarHidden ? geo.Monitor.Bottom : geo.WorkArea.Bottom;
         if (status.Taskbar is { AutoHide: true, Visible: true, Edge: TaskbarEdge.Bottom } bar)
             bottomEdge = Math.Min(bottomEdge, geo.Monitor.Bottom - bar.RevealedInsetPx);
         Assert.Equal((int)Math.Ceiling(10 * scale), bottomEdge - rect.Bottom);
@@ -104,22 +104,22 @@ public sealed class DockHostTests : IDisposable
     }
 
     [Fact]
-    public void Primary_mode_falls_back_visibly_when_the_taskbar_does_not_auto_hide()
+    public void Taskbar_hidden_mode_is_applied_only_when_the_dock_reports_its_capability()
     {
-        Attach(new DockSettings { Mode = DockMode.Primary });
+        Attach(new DockSettings { Mode = DockMode.TaskbarHidden });
 
         var status = _host.Status;
 
-        Assert.Equal(DockMode.Primary, status.RequestedMode);
-        if (status.Taskbar!.AutoHide)
+        Assert.Equal(DockMode.TaskbarHidden, status.RequestedMode);
+        if (_host.Capabilities.TaskbarHidden.IsUsable)
         {
-            Assert.Equal(DockMode.Primary, status.EffectiveMode);
+            Assert.Equal(DockMode.TaskbarHidden, status.EffectiveMode);
+            Assert.Null(status.FallbackReason);
         }
         else
         {
             Assert.Equal(DockMode.Supplementary, status.EffectiveMode);
-            Assert.Equal("TaskbarNotAutoHide", status.FallbackReason);
-            Assert.False(string.IsNullOrEmpty(status.Message));
+            Assert.Equal(_host.Capabilities.TaskbarHidden.Reason, status.FallbackReason);
         }
     }
 

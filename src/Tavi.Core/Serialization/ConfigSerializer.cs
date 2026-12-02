@@ -50,6 +50,7 @@ public static class ConfigSerializer
                     $"The settings file uses schema version {number}, this Tavi understands {TaviConfig.CurrentSchemaVersion}. Install a newer Tavi or restore a backup.");
             }
 
+            MigrateRemovedModes(root);
             var config = root.Deserialize<TaviConfig>(Options);
             return config is null ? Result<TaviConfig>.Fail("corrupt", "The settings file is empty.") : Result<TaviConfig>.Ok(config);
         }
@@ -57,6 +58,16 @@ public static class ConfigSerializer
         {
             return Result<TaviConfig>.Fail("corrupt", "The settings file is not valid: " + ex.Message);
         }
+    }
+
+    /// <summary>
+    /// The secondary mode ("primary") was removed. Its stored value becomes "supplementary", which never changes the native
+    /// taskbar. Taking the taskbar-hidden mode would hide the user's taskbar without a new choice, so it is not inferred.
+    /// </summary>
+    private static void MigrateRemovedModes(JsonObject root)
+    {
+        if (root["dock"] is JsonObject dock && dock["mode"] is JsonValue mode && mode.TryGetValue<string>(out var name) && name == "primary")
+            dock["mode"] = "supplementary";
     }
 
     /// <summary>

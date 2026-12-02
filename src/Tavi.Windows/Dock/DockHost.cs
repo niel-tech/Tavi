@@ -1,7 +1,7 @@
+
 using System.Runtime.InteropServices;
-using System.Text.Json;
-using System.Text.Json.Nodes;
 using Tavi.Application.Ports;
+using Tavi.Core;
 using Tavi.Core.Geometry;
 using Tavi.Core.Model;
 using Tavi.Windows.Native;
@@ -37,16 +37,18 @@ public sealed class DockHost : IDockHost
     private DockContent _content = new(1, 0);
     private bool _userVisible = true;
     // Taskbar-hidden mode: _taskbarShown is the user's toggle; _taskbarHiddenByTavi records that Tavi hid the bar, so
-    // Detach restores only what it changed. _autoHideBefore is the user's auto-hide setting before Tavi changed it.
+    // Detach restores only what it changed. _autoHideManaged: Tavi has switched auto-hide on and ends it again (TaskbarRecovery).
     private bool _taskbarShown;
     private bool _taskbarHiddenByTavi;
-    private bool? _autoHideBefore;
+    private bool _autoHideManaged;
+    private readonly ITaskbarControl _taskbar = ShellTaskbarControl.Instance;
     private readonly TaskbarEdgeGuard _edgeGuard = new();
     private readonly string? _stateFilePath;
     private bool _applying;
     private bool _nativeRounding;
     private int _regionWidth, _regionHeight, _regionRadius;
     private DockStatus _status;
+    private DockCapabilities _capabilities = DockCapabilities.Unprobed;
 
     /// <param name="stateFilePath">Marker file for the auto-hide setting Tavi changed; null disables it (tests).</param>
     public DockHost(SynchronizationContext? context = null, string? stateFilePath = null)
@@ -59,6 +61,7 @@ public sealed class DockHost : IDockHost
     }
 
     public DockStatus Status => _status;
+    public DockCapabilities Capabilities => _capabilities;
     public event EventHandler? StatusChanged;
 
     public void Attach(nint hwnd)
@@ -72,6 +75,8 @@ public sealed class DockHost : IDockHost
         // The auto-hidden bar slides onto the monitor without changing the work area. Location changes of that window
         // are the signal to lift the dock; the slow poll remains for shells that raise no event.
         _tray = NativeMethods.FindWindowW("Shell_TrayWnd", null);
+        // Probed once: the build does not change while Tavi runs, and a missing taskbar at start is reported as such.
+        _capabilities = DockCapabilities.Evaluate(Environment.OSVersion.Version.Build, _tray != 0);
         if (_tray != 0)
         {
             NativeMethods.GetWindowThreadProcessId(_tray, out var pid);
@@ -132,7 +137,9 @@ public sealed class DockHost : IDockHost
 
     private nint OnMessage(nint hwnd, uint message, nint wParam, nint lParam, nuint id, nuint data)
     {
-        if (message == NativeMethods.WmDestroy)
+        // WM_ENDSESSION with a true wParam: logoff or shutdown is final and ends every process, the watcher included, so the
+        // taskbar is restored while Tavi still runs. (A cancelled session end sends false and changes nothing.)
+        if (message == NativeMethods.WmDestroy || (message == NativeMethods.WmEndSession && wParam != 0))
         {
             Detach();
             return NativeMethods.DefSubclassProc(hwnd, message, wParam, lParam);
@@ -155,14 +162,16 @@ public sealed class DockHost : IDockHost
         _applying = true;
         try
         {
+            // The mode is resolved once here; the taskbar and the layout both use the applied mode, never the stored one.
+            var (mode, fallback) = DockGeometry.ResolveMode(_settings, _capabilities);
             // The taskbar state is set before it is read, so the layout sees the state that is actually in effect.
-            var hidden = ApplyTaskbarRegime();
+            var hidden = ApplyTaskbarRegime(mode);
             var taskbar = QueryTaskbar();
             var monitor = TaskbarMonitor(taskbar);
             if (monitor is null) return;
             taskbar = WithReveal(taskbar, monitor.Geometry.Monitor);
 
-            var layout = DockGeometry.Compute(monitor.Geometry, taskbar, _settings, _content);
+            var layout = DockGeometry.Compute(monitor.Geometry, taskbar, _settings with { Mode = mode }, _content);
             var fullScreen = IsFullScreenOwnerActive();
             var visible = _userVisible && !fullScreen;
             // Full screen does not change the taskbar: a hidden bar stays hidden under a full-screen application.
@@ -179,10 +188,8 @@ public sealed class DockHost : IDockHost
                 NativeMethods.ShowWindow(_hwnd, NativeMethods.SwHide);
             }
 
-            var message = layout.FallbackReason is not null
-                ? "Secondary mode needs the Windows taskbar to auto-hide; the dock stays in supplementary mode."
-                : _settings.ReserveSpace ? "Reserving screen space is not available in this version; the dock overlays windows." : "";
-            var status = new DockStatus(_settings.Mode, layout.EffectiveMode, layout.FallbackReason, b, visible, layout.Overflow, taskbar, fullScreen ? "Hidden while a full-screen application is active." : message);
+            var message = _settings.ReserveSpace ? "Reserving screen space is not available in this version; the dock overlays windows." : "";
+            var status = new DockStatus(_settings.Mode, mode, fallback, b, visible, layout.Overflow, taskbar, fullScreen ? "Hidden while a full-screen application is active." : message);
             if (!status.Equals(_status))
             {
                 _status = status;
@@ -212,53 +219,54 @@ public sealed class DockHost : IDockHost
     private void SetTaskbarHidden(bool hidden)
     {
         if (!hidden && !_taskbarHiddenByTavi) return;
-        SetTaskbarsHidden(hidden);
+        ShellTaskbarControl.SetBarsHidden(hidden);
         _taskbarHiddenByTavi = hidden;
-    }
-
-    private static void SetTaskbarsHidden(bool hidden)
-    {
-        foreach (var tray in TaskbarWindows())
-        {
-            var visible = NativeMethods.IsWindowVisible(tray);
-            if (hidden && visible) NativeMethods.ShowWindow(tray, NativeMethods.SwHide);
-            else if (!hidden && !visible) NativeMethods.ShowWindow(tray, NativeMethods.SwShowNoActivate);
-        }
     }
 
     /// <summary>
     /// Sets auto-hide and the bar's visibility for the current state and returns whether the bar is hidden now. Auto-hide is
     /// switched only while the mode is managed. If the marker cannot be written, nothing is changed and the bar stays as it is.
     /// </summary>
-    private bool ApplyTaskbarRegime()
+    private bool ApplyTaskbarRegime(DockMode mode)
     {
-        var managed = DockGeometry.TaskbarManaged(_settings.Mode, _userVisible) && CaptureAutoHide();
-        var hidden = managed && DockGeometry.TaskbarHiddenWanted(_settings.Mode, _taskbarShown, _userVisible);
+        var managed = DockGeometry.TaskbarManaged(mode, _userVisible) && CaptureAutoHide();
+        var hidden = managed && DockGeometry.TaskbarHiddenWanted(mode, _taskbarShown, _userVisible);
         // The guard must not outlive the hidden state: it would block the bottom rows while the bar is shown.
         if (!hidden) _edgeGuard.Hide();
-        if (managed) SetAutoHide(!_taskbarShown);
+        if (managed) _taskbar.SetAutoHide(!_taskbarShown);
         else RestoreAutoHide();
         SetTaskbarHidden(hidden);
         return hidden;
     }
 
-    /// <summary>Remembers the user's auto-hide setting before Tavi changes it, and writes it to the marker file first.</summary>
+    /// <summary>
+    /// Takes over the auto-hide setting. The marker is written first, and only then the watcher starts, so a forced end
+    /// after this point is always restored (see <see cref="TaskbarWatchdog"/>). False when the marker cannot be written.
+    /// </summary>
     private bool CaptureAutoHide()
     {
-        if (_autoHideBefore is not null) return true;
-        var before = (ReadTaskbarState() & NativeMethods.AbsAutoHide) != 0;
-        if (!WriteStateFile(before)) return false;
-        _autoHideBefore = before;
+        if (_autoHideManaged) return true;
+        if (_stateFilePath is not null)
+        {
+            if (!TaskbarRecovery.WriteMarker(_stateFilePath)) return false;
+            // Not fatal when it cannot start: the next start restores from the marker.
+            TaskbarWatchdog.Start(_stateFilePath);
+        }
+
+        _autoHideManaged = true;
         return true;
     }
 
     private void RestoreAutoHide()
     {
-        if (_autoHideBefore is not { } before) return;
-        SetAutoHide(before);
-        _autoHideBefore = null;
-        DeleteStateFile();
+        if (!_autoHideManaged) return;
+        _taskbar.SetAutoHide(TaskbarRecovery.AutoHideAfterMode);
+        _autoHideManaged = false;
+        // Deleting the marker also releases the watcher: it ends when the marker disappears while Tavi still runs.
+        if (_stateFilePath is not null) TaskbarRecovery.DeleteMarker(_stateFilePath);
     }
+
+
 
     /// <summary>Detach: puts back the user's auto-hide setting and shows a bar that Tavi hid.</summary>
     private void RestoreTaskbar()
@@ -268,79 +276,10 @@ public sealed class DockHost : IDockHost
         if (_taskbarHiddenByTavi) SetTaskbarHidden(false);
     }
 
-    /// <summary>
-    /// ABM_SETSTATE replaces both flags, so the always-on-top flag is carried over. Writing auto-hide alone would switch
-    /// off the user's always-on-top setting as well.
-    /// </summary>
-    private void SetAutoHide(bool autoHide)
-    {
-        var current = ReadTaskbarState();
-        var wanted = (current & ~NativeMethods.AbsAutoHide) | (autoHide ? NativeMethods.AbsAutoHide : 0);
-        if (wanted == current) return;
-        var data = new AppBarData { Size = Marshal.SizeOf<AppBarData>(), Hwnd = _hwnd, Param = (nint)wanted };
-        NativeMethods.SHAppBarMessage(NativeMethods.AbmSetState, ref data);
-    }
-
-    private static uint ReadTaskbarState()
-    {
-        var data = new AppBarData { Size = Marshal.SizeOf<AppBarData>() };
-        return (uint)NativeMethods.SHAppBarMessage(NativeMethods.AbmGetState, ref data);
-    }
-
-    // The marker exists only while Tavi has changed the user's auto-hide setting. A crash leaves it behind, and the next
-    // start puts the setting back and shows the bar.
-    private bool WriteStateFile(bool autoHideBefore)
-    {
-        if (_stateFilePath is null) return true;
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(_stateFilePath)!);
-            File.WriteAllText(_stateFilePath, new JsonObject { ["autoHideBefore"] = autoHideBefore }.ToJsonString());
-            return true;
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            return false;
-        }
-    }
-
-    private void DeleteStateFile()
-    {
-        if (_stateFilePath is null) return;
-        try
-        {
-            File.Delete(_stateFilePath);
-        }
-        catch (IOException)
-        {
-            // A leftover marker only repeats the restore on the next start with the value written here.
-        }
-    }
-
+    /// <summary>A marker left behind means an earlier Tavi ended without restoring and its watcher could not run either.</summary>
     private void RecoverFromStateFile()
     {
-        if (_stateFilePath is null || !File.Exists(_stateFilePath)) return;
-        try
-        {
-            var before = JsonNode.Parse(File.ReadAllText(_stateFilePath))?["autoHideBefore"]?.GetValue<bool>();
-            if (before is { } value) SetAutoHide(value);
-        }
-        catch (Exception e) when (e is IOException or JsonException or InvalidOperationException)
-        {
-            // An unreadable marker still means Tavi was in control: the bars are shown below.
-        }
-
-        SetTaskbarsHidden(false);
-        DeleteStateFile();
-    }
-
-    /// <summary>Looked up on every call: Explorer recreates these windows when it restarts.</summary>
-    private static IEnumerable<nint> TaskbarWindows()
-    {
-        var primary = NativeMethods.FindWindowW("Shell_TrayWnd", null);
-        if (primary != 0) yield return primary;
-        nint previous = 0;
-        while ((previous = NativeMethods.FindWindowExW(0, previous, "Shell_SecondaryTrayWnd", null)) != 0) yield return previous;
+        if (_stateFilePath is not null) TaskbarRecovery.Restore(_stateFilePath, _taskbar);
     }
 
     private void OnTaskbarEvent(nint hook, uint eventType, nint hwnd, int idObject, int idChild, uint thread, uint time)
@@ -361,7 +300,7 @@ public sealed class DockHost : IDockHost
     /// <summary>Taskbar state from the documented AppBar messages. Read only.</summary>
     internal static TaskbarInfo QueryTaskbar()
     {
-        var autoHide = (ReadTaskbarState() & NativeMethods.AbsAutoHide) != 0;
+        var autoHide = ShellTaskbarControl.ReadAutoHide();
         var visible = NativeMethods.IsWindowVisible(NativeMethods.FindWindowW("Shell_TrayWnd", null));
         var pos = new AppBarData { Size = Marshal.SizeOf<AppBarData>() };
         if (NativeMethods.SHAppBarMessage(NativeMethods.AbmGetTaskbarPos, ref pos) == 0) return new TaskbarInfo(autoHide, TaskbarEdge.Unknown, default, 0, visible);

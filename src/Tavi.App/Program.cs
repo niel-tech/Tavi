@@ -11,8 +11,14 @@ public static class Program
     {
         // "Another user, as administrator" starts this same executable under that account. It has to finish before the
         // session mutex: otherwise it would only wake the dock that is already open, and the consent prompt would never appear.
-        var helper = Tavi.Windows.Launching.ElevatedIdentityLaunch.TryRun(Environment.GetCommandLineArgs().Skip(1).ToArray());
+        var args = Environment.GetCommandLineArgs().Skip(1).ToArray();
+        var helper = Tavi.Windows.Launching.ElevatedIdentityLaunch.TryRun(args);
         if (helper is int helperExit) return helperExit;
+
+        // The taskbar watcher is this executable too (docs/04 mode C). It must run before the mutex for the same reason:
+        // as a second instance it would only wake the dock that is open, and the restore after a forced end would never run.
+        var watchdog = Tavi.Windows.Dock.TaskbarWatchdog.TryRun(args);
+        if (watchdog is int watchdogExit) return watchdogExit;
 
         // Single-file publish extracts the Windows App SDK beside this process. The path has to be set before any WinRT use.
         Environment.SetEnvironmentVariable("MICROSOFT_WINDOWSAPPRUNTIME_BASE_DIRECTORY", AppContext.BaseDirectory);

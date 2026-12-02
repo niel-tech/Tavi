@@ -53,6 +53,31 @@ public sealed record VirtualDesktopCapabilities(
         Capability.Unsupported(reason), Capability.Unsupported(reason), reason);
 }
 
+/// <summary>
+/// Dock features that depend on the Windows build (docs/04 mode C). Probed once by the dock host when it attaches and
+/// checked before a mode is offered, so an unsupported system never has its taskbar changed.
+/// </summary>
+public sealed record DockCapabilities(Capability TaskbarHidden)
+{
+    /// <summary>
+    /// Lowest Windows build for the taskbar-hidden mode: Windows 11 (build 22000). Tavi targets Windows 11 only, and
+    /// build 22000 is the one build the rest of the dock is validated on (docs/compatibility.md). The check is a lower
+    /// bound; it does not claim validation of later builds.
+    /// </summary>
+    public const int MinimumTaskbarHiddenBuild = 22000;
+
+    public static DockCapabilities Unprobed { get; } = new(Capability.Unverified("The dock has not been attached yet."));
+
+    public static DockCapabilities Evaluate(int windowsBuild, bool taskbarFound)
+    {
+        if (windowsBuild < MinimumTaskbarHiddenBuild)
+            return new(Capability.Unsupported($"The taskbar-hidden mode needs Windows 11 build {MinimumTaskbarHiddenBuild} or later; this system runs build {windowsBuild}."));
+        if (!taskbarFound)
+            return new(Capability.Unsupported("No Windows taskbar was found, so there is nothing to hide."));
+        return new(Capability.Available);
+    }
+}
+
 public enum LaunchOutcome
 {
     Started,

@@ -110,7 +110,6 @@ public class LaunchPlannerAndGeometryTests
         Assert.InRange(Math.Abs(((layout.Bounds.Left + layout.Bounds.Right) / 2) - (left + (w / 2))), 0, 1);
         Assert.Equal(m.WorkArea.Bottom - (int)Math.Ceiling(10 * scale), layout.Bounds.Bottom);
         Assert.True(layout.Bounds.Width < m.Monitor.Width / 2);
-        Assert.Equal(DockMode.Supplementary, layout.EffectiveMode);
         Assert.Equal((int)Math.Ceiling(DockGeometry.HeightDip(settings) * scale), layout.Bounds.Height);
     }
 
@@ -140,30 +139,52 @@ public class LaunchPlannerAndGeometryTests
     }
 
     [Fact]
-    public void Primary_mode_needs_an_auto_hidden_taskbar_and_otherwise_falls_back_visibly()
+    public void Taskbar_hidden_mode_is_applied_only_where_its_capability_is_available()
     {
-        var settings = new DockSettings { Mode = DockMode.Primary };
-        var m = Monitor(0, 0, 1920, 1080, 96, 48);
-        var fallback = DockGeometry.Compute(m, BottomBar, settings, new DockContent(5, 0));
-        Assert.Equal(DockMode.Supplementary, fallback.EffectiveMode);
-        Assert.Equal("TaskbarNotAutoHide", fallback.FallbackReason);
+        var settings = new DockSettings { Mode = DockMode.TaskbarHidden };
 
-        var hidden = new TaskbarInfo(true, TaskbarEdge.Bottom, default);
-        var autoHideMonitor = new MonitorGeometry(m.Monitor, m.Monitor, 96);
-        var primary = DockGeometry.Compute(autoHideMonitor, hidden, settings, new DockContent(5, 0));
-        Assert.Equal(DockMode.Primary, primary.EffectiveMode);
-        Assert.Null(primary.FallbackReason);
-        Assert.Equal(1080 - 10, primary.Bounds.Bottom);
+        var supported = DockGeometry.ResolveMode(settings, DockCapabilities.Evaluate(22000, taskbarFound: true));
+        Assert.Equal(DockMode.TaskbarHidden, supported.Mode);
+        Assert.Null(supported.FallbackReason);
+
+        var olderBuild = DockGeometry.ResolveMode(settings, DockCapabilities.Evaluate(19045, taskbarFound: true));
+        Assert.Equal(DockMode.Supplementary, olderBuild.Mode);
+        Assert.Contains("build 22000", olderBuild.FallbackReason!);
+
+        var noTaskbar = DockGeometry.ResolveMode(settings, DockCapabilities.Evaluate(22000, taskbarFound: false));
+        Assert.Equal(DockMode.Supplementary, noTaskbar.Mode);
+        Assert.NotNull(noTaskbar.FallbackReason);
+
+        // Supplementary never depends on the taskbar capability.
+        var supplementary = DockGeometry.ResolveMode(new DockSettings(), DockCapabilities.Evaluate(19045, taskbarFound: false));
+        Assert.Equal((DockMode.Supplementary, (string?)null), (supplementary.Mode, supplementary.FallbackReason));
     }
 
     [Fact]
-    public void TaskbarHidden_mode_never_falls_back_because_tavi_sets_auto_hide_itself()
+    public void Selecting_taskbar_hidden_mode_docks_the_dock_at_the_bottom()
     {
-        var settings = new DockSettings { Mode = DockMode.TaskbarHidden };
-        var m = Monitor(0, 0, 1920, 1080, 96, 48);
-        var layout = DockGeometry.Compute(m, BottomBar, settings, new DockContent(5, 0));
-        Assert.Equal(DockMode.TaskbarHidden, layout.EffectiveMode);
-        Assert.Null(layout.FallbackReason);
+        var side = new DockSettings { Placement = DockPlacement.LeftCenter };
+        var entered = side.WithMode(DockMode.TaskbarHidden);
+        Assert.Equal(DockMode.TaskbarHidden, entered.Mode);
+        Assert.Equal(DockPlacement.BottomCenter, entered.Placement);
+
+        // Leaving the mode keeps the placement the user has chosen; the dock does not jump back.
+        var left = (entered with { Placement = DockPlacement.RightCenter }).WithMode(DockMode.Supplementary);
+        Assert.Equal(DockPlacement.RightCenter, left.Placement);
+
+        // Re-selecting the mode is not a change of mode, so the placement chosen inside the mode stays.
+        var inside = (entered with { Placement = DockPlacement.RightCenter }).WithMode(DockMode.TaskbarHidden);
+        Assert.Equal(DockPlacement.RightCenter, inside.Placement);
+    }
+
+    [Theory]
+    [InlineData(22000, true, true)]
+    [InlineData(26100, true, true)]
+    [InlineData(19045, true, false)]
+    [InlineData(22000, false, false)]
+    public void Taskbar_hidden_capability_requires_windows_11_and_a_taskbar(int build, bool taskbarFound, bool usable)
+    {
+        Assert.Equal(usable, DockCapabilities.Evaluate(build, taskbarFound).TaskbarHidden.IsUsable);
     }
 
     [Fact]
@@ -193,7 +214,6 @@ public class LaunchPlannerAndGeometryTests
     [InlineData(DockMode.TaskbarHidden, false, true, true)]
     [InlineData(DockMode.TaskbarHidden, true, true, false)]
     [InlineData(DockMode.TaskbarHidden, false, false, false)]
-    [InlineData(DockMode.Primary, false, true, false)]
     [InlineData(DockMode.Supplementary, false, true, false)]
     public void Taskbar_is_hidden_only_in_taskbar_hidden_mode_while_the_dock_is_visible_and_not_revealed(DockMode mode, bool shownByUser, bool dockVisible, bool expected)
     {
@@ -245,7 +265,7 @@ public class LaunchPlannerAndGeometryTests
     [Fact]
     public void A_revealed_auto_hidden_taskbar_lifts_the_dock_by_its_height_and_keeps_the_gap()
     {
-        var settings = new DockSettings { Mode = DockMode.Primary, BottomGapDip = 10 };
+        var settings = new DockSettings { Mode = DockMode.Supplementary, BottomGapDip = 10 };
         var monitor = new MonitorGeometry(new RectPx(0, 0, 1920, 1080), new RectPx(0, 0, 1920, 1080), 96);
         var hidden = new TaskbarInfo(true, TaskbarEdge.Bottom, new RectPx(0, 1032, 1920, 1080), 2);
         var revealed = hidden with { RevealedInsetPx = 48 };
@@ -301,14 +321,18 @@ public class LaunchPlannerAndGeometryTests
     }
 
     [Fact]
-    public void Workspace_badge_moves_above_a_left_dock()
+    public void Workspace_badge_sits_in_the_bottom_corner_of_a_side_dock()
     {
-        var dock = new RectPx(10, 410, 70, 670);
         var work = new RectPx(0, 0, 1920, 1080);
-        var badge = DockGeometry.WorkspaceBadgeBounds(dock, work, 140, 30, 1.0, DockPlacement.LeftCenter);
-        Assert.NotNull(badge);
-        Assert.Equal(410 - 8 - 30, badge.Value.Top);
-        Assert.Equal(16, badge.Value.Left);
+        var left = DockGeometry.WorkspaceBadgeBounds(new RectPx(10, 410, 70, 670), work, 140, 30, 1.0, DockPlacement.LeftCenter);
+        Assert.NotNull(left);
+        Assert.Equal(16, left.Value.Left);
+        Assert.Equal(1080 - 16 - 30, left.Value.Top);
+
+        var right = DockGeometry.WorkspaceBadgeBounds(new RectPx(1850, 410, 1910, 670), work, 140, 30, 1.0, DockPlacement.RightCenter);
+        Assert.NotNull(right);
+        Assert.Equal(1920 - 16 - 140, right.Value.Left);
+        Assert.Equal(1080 - 16 - 30, right.Value.Top);
     }
 
     [Fact]

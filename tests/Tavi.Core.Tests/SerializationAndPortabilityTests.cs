@@ -40,6 +40,15 @@ public class SerializationAndPortabilityTests
         Assert.Contains("\"mode\": \"supplementary\"", json);
     }
 
+    [Fact]
+    public void Stored_secondary_mode_loads_as_supplementary_and_never_as_taskbar_hidden()
+    {
+        var json = "{ \"schemaVersion\": 2, \"dock\": { \"mode\": \"primary\" } }";
+        var config = ConfigSerializer.Deserialize(json);
+        Assert.True(config.Success, config.Error?.Message);
+        Assert.Equal(DockMode.Supplementary, config.Value!.Dock.Mode);
+    }
+
     [Theory]
     [InlineData("{ \"schemaVersion\": 3 }", "unsupportedSchema")]
     [InlineData("{ \"dock\": {} }", "corrupt")]

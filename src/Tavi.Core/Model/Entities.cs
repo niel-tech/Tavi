@@ -87,6 +87,15 @@ public sealed record DockSettings
     /// <summary>Optional custom icon for the default Global workspace shortcut in the dock.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public PinIcon? GlobalIcon { get; init; }
+
+    /// <summary>
+    /// Selects a display mode. Entering the taskbar-hidden mode docks the dock at the bottom: its edge guard, clock and
+    /// taskbar toggle are laid out for the bottom edge (docs/04 mode C).
+    /// </summary>
+    public DockSettings WithMode(DockMode mode) =>
+        mode == DockMode.TaskbarHidden && Mode != DockMode.TaskbarHidden
+            ? this with { Mode = mode, Placement = DockPlacement.BottomCenter }
+            : this with { Mode = mode };
 }
 
 public sealed record TaviConfig

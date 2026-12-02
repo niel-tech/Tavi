@@ -18,7 +18,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "mode": { "enum": ["supplementary", "primary", "taskbarHidden"] },
+        "mode": { "enum": ["supplementary", "taskbarHidden"] },
         "placement": { "enum": ["bottomCenter", "leftCenter", "rightCenter"] },
         "reserveSpace": { "type": "boolean" },
         "iconSizeDip": { "type": "integer", "minimum": 16, "maximum": 96 },

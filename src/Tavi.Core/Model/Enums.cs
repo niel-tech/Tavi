@@ -30,13 +30,13 @@ public enum LaunchMode
 }
 
 /// <summary>
-/// Supplementary: dock above the visible taskbar. Primary: shared icon for unpinned windows (UI label "Sekundär"), needs
-/// an auto-hidden taskbar. TaskbarHidden (UI label "Primär"): also hides the native taskbar; see docs/04 mode C.
+/// Supplementary (UI "Ergänzend"): dock above the visible taskbar. TaskbarHidden (UI "Primär"): Tavi also hides the native
+/// taskbar, sets its auto-hide and places the dock at the bottom; see docs/04 mode C. Only offered when
+/// <see cref="DockCapabilities"/> allows it.
 /// </summary>
 public enum DockMode
 {
     Supplementary,
-    Primary,
     TaskbarHidden,
 }
 

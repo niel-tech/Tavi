@@ -7,7 +7,7 @@ Tavi is a native Windows 11 workspace manager. V1 is currently a specification, 
 ## V1 features
 
 - A freestanding macOS-inspired dock: horizontally centered, rounded, content-sized, floating above the bottom screen edge, with a visible gap around it.
-- Three dock modes: supplementary (above visible Windows taskbar), secondary (near the bottom screen edge while Windows taskbar is set to auto-hide) and primary (taskbar hidden until a dock button shows it; Tavi switches auto-hide while this mode is active). Windows shell remains available.
+- Two dock modes: supplementary (above visible Windows taskbar) and primary (taskbar hidden until a dock button shows it, dock at the bottom; Tavi switches auto-hide while this mode is active, on Windows 11 build 22000 or later only). Windows shell remains available.
 - Native virtual desktops, named workspaces, global pins and per-desktop pins. Automatically update the dock on desktop changes.
 - Clicking a group opens a grid of mixed programs, folders, UNC paths, files and shortcuts immediately above its dock icon.
 - Drag-and-drop, nesting, reorder, search and accessible keyboard navigation.

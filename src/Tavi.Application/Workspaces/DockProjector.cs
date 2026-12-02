@@ -130,7 +130,7 @@ public static class DockProjector
         var here = windows.Where(w => current is null || w.DesktopId == current).ToList();
 
         var items = new List<DockItem>();
-        // The taskbar-hidden mode has no native taskbar to switch windows with, so its unpinned windows share the same slot as Primary.
+        // The taskbar-hidden mode hides the native taskbar, so its toggle takes the first slot.
         if (mode == DockMode.TaskbarHidden)
         {
             items.Add(new DockItem(DockItemKind.TaskbarToggle, TaskbarToggleKey, taskbarLabel));
@@ -194,7 +194,7 @@ public static class DockProjector
         if (items.Count > 0 && items[^1].Kind != DockItemKind.Separator)
             items.Add(new DockItem(DockItemKind.Separator, "sep-settings", ""));
         // One button, directly left of Settings. Its menu lists every window of this desktop; pins keep their own icons.
-        if ((mode is DockMode.Primary or DockMode.TaskbarHidden) && here.Count > 0)
+        if (mode == DockMode.TaskbarHidden && here.Count > 0)
             items.Add(new DockItem(DockItemKind.Running, "open-programs", "", Windows: here.Select(w => w.Hwnd).ToList()));
         items.Add(new DockItem(DockItemKind.Settings, SettingsKey, settingsLabel));
         var separators = items.Count(i => i.Kind == DockItemKind.Separator);

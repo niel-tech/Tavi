@@ -259,7 +259,7 @@ public class DockProjectorTests
     }
 
     [Fact]
-    public void Taskbar_hidden_mode_puts_the_taskbar_toggle_first_and_shares_unpinned_windows_like_secondary()
+    public void Taskbar_hidden_mode_puts_the_taskbar_toggle_first_and_one_button_for_every_open_window()
     {
         var current = Guid.NewGuid();
         var state = State(T.Config(global: [T.Exe("pinned", @"C:\Tools\a.exe")]), current);
@@ -275,25 +275,25 @@ public class DockProjectorTests
         Assert.Equal(DockItemKind.Running, hidden.Items[^2].Kind);
         Assert.Equal(DockItemKind.Settings, hidden.Items[^1].Kind);
 
-        var secondary = DockProjector.Project(state, windows, DockMode.Primary, "G", "S");
-        Assert.DoesNotContain(secondary.Items, i => i.Kind == DockItemKind.TaskbarToggle);
+        var supplementary = DockProjector.Project(state, windows, DockMode.Supplementary, "G", "S");
+        Assert.DoesNotContain(supplementary.Items, i => i.Kind == DockItemKind.TaskbarToggle);
     }
 
     [Fact]
-    public void Primary_mode_puts_every_unpinned_window_in_one_slot_supplementary_does_not()
+    public void Taskbar_hidden_mode_puts_every_open_window_in_one_button_supplementary_does_not()
     {
         var current = Guid.NewGuid();
         var state = State(T.Config(global: [T.Exe("pinned", @"C:\Tools\a.exe")]), current);
         TrackedWindow[] windows = [Win(1, @"C:\Tools\a.exe", current), Win(2, @"C:\X\n.exe", current), Win(3, @"C:\Y\other.exe", current)];
 
-        var primary = DockProjector.Project(state, windows, DockMode.Primary, "G", "S");
+        var hidden = DockProjector.Project(state, windows, DockMode.TaskbarHidden, "G", "S");
         var supplementary = DockProjector.Project(state, windows, DockMode.Supplementary, "G", "S");
 
-        var running = primary.Items.Single(i => i.Kind == DockItemKind.Running);
+        var running = hidden.Items.Single(i => i.Kind == DockItemKind.Running);
         Assert.Equal([(nint)1, (nint)2, (nint)3], running.Windows);
-        Assert.Equal(DockItemKind.Settings, primary.Items[^1].Kind);
-        Assert.Equal(running, primary.Items[^2]);
-        Assert.True(primary.Items.Single(i => i.Pin?.Name == "pinned").IsRunning);
+        Assert.Equal(DockItemKind.Settings, hidden.Items[^1].Kind);
+        Assert.Equal(running, hidden.Items[^2]);
+        Assert.True(hidden.Items.Single(i => i.Pin?.Name == "pinned").IsRunning);
         Assert.DoesNotContain(supplementary.Items, i => i.Kind == DockItemKind.Running);
     }
 
@@ -404,7 +404,7 @@ public class DockProjectorTests
             Win(5, @"C:\Windows\explorer.exe", current, "Transfer", @"\\bachema.intra\filedata\Transfer"),
         ];
 
-        var model = DockProjector.Project(state, windows, DockMode.Primary, "Global", "Settings");
+        var model = DockProjector.Project(state, windows, DockMode.TaskbarHidden, "Global", "Settings");
 
         var workItem = model.Items.Single(i => i.Pin?.Id == localPin.Id);
         Assert.True(workItem.IsRunning);
@@ -435,7 +435,7 @@ public class DockProjectorTests
             Win(2, @"C:\Windows\explorer.exe", current, "Other", @"\\server\share\other"),
         ];
 
-        var model = DockProjector.Project(state, windows, DockMode.Primary, "Global", "Settings");
+        var model = DockProjector.Project(state, windows, DockMode.TaskbarHidden, "Global", "Settings");
 
         Assert.Equal([(nint)2], model.Items.Single(i => i.Pin?.Id == parentPin.Id).Windows);
         Assert.Equal([(nint)1], model.Items.Single(i => i.Pin?.Id == childPin.Id).Windows);

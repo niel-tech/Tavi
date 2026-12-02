@@ -93,17 +93,14 @@
   <data name="dock.mode.supplementary" xml:space="preserve">
     <value>Supplementary: the dock floats above the Windows taskbar</value>
   </data>
-  <data name="dock.mode.primary" xml:space="preserve">
-    <value>Secondary: a button left of Settings lists every open program on this desktop (needs an auto-hiding taskbar)</value>
-  </data>
   <data name="dock.mode.taskbarHidden" xml:space="preserve">
-    <value>Primary: the Windows taskbar is hidden. The Windows icon shows and hides it. Tavi switches the taskbar's auto-hide setting while this mode is active and restores it when you leave.</value>
+    <value>Primary: Tavi hides the Windows taskbar automatically and places the dock at the bottom. The Windows icon shows and hides the taskbar. Tavi restores the auto-hide setting when you leave this mode.</value>
   </data>
   <data name="dock.taskbar" xml:space="preserve">
     <value>Show or hide the Windows taskbar</value>
   </data>
   <data name="dock.fallback" xml:space="preserve">
-    <value>The secondary mode needs the Windows taskbar to hide automatically. The dock stays in supplementary mode until it does.</value>
+    <value>The primary mode is not available on this system. The dock stays in supplementary mode; Diagnostics gives the reason.</value>
   </data>
   <data name="dock.effective" xml:space="preserve">
     <value>Active mode: {0}</value>
