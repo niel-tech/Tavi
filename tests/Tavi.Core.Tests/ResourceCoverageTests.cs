@@ -67,7 +67,10 @@ public sealed partial class ResourceCoverageTests
         expected.AddRange(Enum.GetNames<ThemeSetting>().Select(n => "theme." + n));
         expected.AddRange(Enum.GetNames<WindowShowState>().Select(n => "state." + n));
         expected.AddRange(Enum.GetNames<LaunchErrorCode>().Select(n => "launch.error." + n));
-        expected.AddRange(["language.system", "language.en", "language.de", "dock.mode.primary", "dock.mode.supplementary", "dock.mode.taskbarHidden", "dock.taskbar", "io.reason.localPath", "io.reason.usernameHint"]);
+        expected.AddRange(["language.system", "language.en", "language.de", "dock.mode.supplementary", "dock.mode.taskbarHidden", "dock.taskbar", "io.reason.localPath", "io.reason.usernameHint"]);
+        // The startup page builds these keys from the registration state and from the error codes of the adapter.
+        expected.AddRange(new[] { "absent", "registered", "repairable", "conflict", "error" }.Select(s => "startup.state." + s));
+        expected.AddRange(new[] { "unavailable", "conflict", "repairNeeded", "notRepairable", "denied", "com", "io", "timeout" }.Select(c => "startup.error." + c));
         Assert.Empty(expected.Except(known));
     }
 }

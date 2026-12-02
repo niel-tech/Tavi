@@ -61,6 +61,50 @@ public interface IDockHost : IDisposable
     void Detach();
 }
 
+// ---- Windows sign-in startup -------------------------------------------------------------------------------------------
+
+/// <summary>What the Startup folder actually contains for Tavi. It is read from the shortcut, never inferred from settings.</summary>
+public enum StartupRegistrationState
+{
+    /// <summary>No <c>Tavi.lnk</c>: Tavi does not start with Windows.</summary>
+    Absent,
+    /// <summary>Tavi's own shortcut points at the running executable.</summary>
+    Registered,
+    /// <summary>Tavi's own shortcut exists but points elsewhere, for example after the portable file was moved.</summary>
+    Repairable,
+    /// <summary>A <c>Tavi.lnk</c> exists that Tavi did not create. It is never changed or removed.</summary>
+    Conflict,
+    /// <summary>The Startup folder or the shortcut cannot be read.</summary>
+    Error,
+}
+
+public sealed record StartupRegistrationStatus(StartupRegistrationState State, ErrorInfo? Error = null);
+
+/// <summary>
+/// Opt-in start of Tavi at Windows sign-in (docs/08 section 3), a machine-local registration that is not part of the
+/// configuration, never exported and never created by an import. Every change is an explicit user action. Whether Windows
+/// itself has switched the entry off in its Startup Apps list is not read (no documented API), so a registered entry is
+/// not proof that Tavi starts at the next sign-in.
+/// </summary>
+public interface IStartupRegistrationService
+{
+    /// <summary>Whether a registration can be created for this executable; the reason is shown in Diagnostics.</summary>
+    Capability Availability { get; }
+
+    string StartupFolder { get; }
+
+    Task<StartupRegistrationStatus> GetStatusAsync(CancellationToken cancellationToken);
+
+    /// <summary>Creates the shortcut when none exists. Fails with a conflict or repair hint instead of replacing anything.</summary>
+    Task<Result> EnableAsync(CancellationToken cancellationToken);
+
+    /// <summary>Points Tavi's own shortcut at the running executable. Nothing else is rewritten.</summary>
+    Task<Result> RepairAsync(CancellationToken cancellationToken);
+
+    /// <summary>Removes Tavi's own shortcut. A foreign <c>Tavi.lnk</c> stays.</summary>
+    Task<Result> DisableAsync(CancellationToken cancellationToken);
+}
+
 // ---- launching --------------------------------------------------------------------------------------------------------
 
 public sealed record LaunchRequest(Pin Pin, LaunchMode? ModeOverride = null);

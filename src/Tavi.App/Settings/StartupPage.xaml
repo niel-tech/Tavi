@@ -1,0 +1,24 @@
+<UserControl
+    x:Class="Tavi.App.StartupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="14" MaxWidth="640" HorizontalAlignment="Left">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource TitleTextBlockStyle}" />
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" />
+            <TextBlock x:Name="Intro" TextWrapping="Wrap" />
+
+            <ToggleSwitch x:Name="AutostartSwitch" Toggled="OnToggled" />
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Opacity="0.8" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="RepairButton" Click="OnRepair" Visibility="Collapsed" />
+                <Button x:Name="FolderButton" Click="OnOpenFolder" Visibility="Collapsed" />
+                <Button x:Name="AppsButton" Click="OnOpenStartupApps" />
+            </StackPanel>
+
+            <TextBlock x:Name="OsNote" TextWrapping="Wrap" Opacity="0.7" />
+            <TextBlock x:Name="WorkspaceNote" TextWrapping="Wrap" Opacity="0.7" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

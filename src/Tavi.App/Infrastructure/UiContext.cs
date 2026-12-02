@@ -9,6 +9,7 @@ public enum SettingsSection
     Workspaces,
     Entries,
     Dock,
+    Startup,
     ImportExport,
     Diagnostics,
 }

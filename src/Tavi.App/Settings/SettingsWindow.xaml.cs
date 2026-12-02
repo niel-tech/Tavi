@@ -25,6 +25,7 @@ internal sealed partial class SettingsWindow : Window
         _pages[SettingsSection.Workspaces] = workspaces;
         _pages[SettingsSection.Entries] = entries;
         _pages[SettingsSection.Dock] = new DockPage();
+        _pages[SettingsSection.Startup] = new StartupPage();
         _pages[SettingsSection.ImportExport] = new ImportExportPage();
         _pages[SettingsSection.Diagnostics] = new DiagnosticsPage();
         foreach (var page in _pages.Values) page.Bind(ui, this);
@@ -65,6 +66,8 @@ internal sealed partial class SettingsWindow : Window
         EntriesItem.Icon = new SymbolIcon(Symbol.List);
         DockItem.Content = Loc.Get("nav.dock");
         DockItem.Icon = new SymbolIcon(Symbol.Pin);
+        StartupItem.Content = Loc.Get("nav.startup");
+        StartupItem.Icon = new SymbolIcon(Symbol.Play);
         IoItem.Content = Loc.Get("nav.importExport");
         IoItem.Icon = new SymbolIcon(Symbol.Sync);
         DiagItem.Content = Loc.Get("nav.diagnostics");

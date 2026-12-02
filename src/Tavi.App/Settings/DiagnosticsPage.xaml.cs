@@ -69,6 +69,10 @@ internal sealed partial class DiagnosticsPage : UserControl, ISettingsPage
         if (dock.Message.Length > 0) sb.AppendLine($"  note: {dock.Message}");
         sb.AppendLine();
 
+        sb.AppendLine("Start with Windows:");
+        Cap("registration", _ui.Services.Startup.Availability);
+        sb.AppendLine();
+
         var entries = ConfigTree.TotalEntries(state.Config);
         sb.AppendLine($"Configuration: {state.ConfigStatus}, can save {state.CanSave}, backup {state.BackupAvailable}");
         sb.AppendLine($"  workspaces: {state.Config.Workspaces.Count}, entries: {entries}");

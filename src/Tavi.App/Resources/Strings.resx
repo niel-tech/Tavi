@@ -771,4 +771,73 @@
   <data name="entries.iconFileEmpty" xml:space="preserve">
     <value>No icons found in this file.</value>
   </data>
+  <data name="nav.startup" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="startup.title" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="startup.intro" xml:space="preserve">
+    <value>Tavi can start by itself after you sign in to Windows, for example after signing out, restarting, or shutting down and starting the PC again. It then waits until Windows has finished loading the desktop, starts quietly with only the dock, and does not open Settings. Tavi never turns this on by itself, and importing a configuration does not turn it on.</value>
+  </data>
+  <data name="startup.switch" xml:space="preserve">
+    <value>Start Tavi when I sign in to Windows</value>
+  </data>
+  <data name="startup.state.absent" xml:space="preserve">
+    <value>Tavi does not start with Windows.</value>
+  </data>
+  <data name="startup.state.registered" xml:space="preserve">
+    <value>Tavi&apos;s startup entry is in place. Windows itself can still switch it off in its list of startup apps.</value>
+  </data>
+  <data name="startup.state.repairable" xml:space="preserve">
+    <value>Tavi&apos;s startup entry points to another file, for example because Tavi was moved. It does not start this copy of Tavi until it is repaired.</value>
+  </data>
+  <data name="startup.state.conflict" xml:space="preserve">
+    <value>The Startup folder already holds a file named Tavi.lnk that Tavi did not create. Tavi does not change it. Remove or rename it, then turn this on.</value>
+  </data>
+  <data name="startup.state.error" xml:space="preserve">
+    <value>The Startup folder could not be read.</value>
+  </data>
+  <data name="startup.unavailable" xml:space="preserve">
+    <value>Starting with Windows is not available for this copy of Tavi: it has to be the file Tavi.exe on a local drive. Diagnostics names the reason.</value>
+  </data>
+  <data name="startup.repair" xml:space="preserve">
+    <value>Repair</value>
+  </data>
+  <data name="startup.openFolder" xml:space="preserve">
+    <value>Open Startup folder</value>
+  </data>
+  <data name="startup.openApps" xml:space="preserve">
+    <value>Open Windows startup apps</value>
+  </data>
+  <data name="startup.osNote" xml:space="preserve">
+    <value>Windows decides whether the entry runs: it can be switched off in Settings &gt; Apps &gt; Startup or by a policy, and Tavi does not turn it back on.</value>
+  </data>
+  <data name="startup.workspaceNote" xml:space="preserve">
+    <value>Starting the programs of a workspace is a separate setting under Workspaces. It runs only if you have turned it on there.</value>
+  </data>
+  <data name="startup.error.unavailable" xml:space="preserve">
+    <value>Starting with Windows is not available for this copy of Tavi.</value>
+  </data>
+  <data name="startup.error.conflict" xml:space="preserve">
+    <value>The Startup folder holds a Tavi.lnk that Tavi did not create. Remove or rename it first.</value>
+  </data>
+  <data name="startup.error.repairNeeded" xml:space="preserve">
+    <value>The startup entry points to another file. Use Repair.</value>
+  </data>
+  <data name="startup.error.notRepairable" xml:space="preserve">
+    <value>There is no Tavi startup entry to repair.</value>
+  </data>
+  <data name="startup.error.denied" xml:space="preserve">
+    <value>Access to the Startup folder was denied.</value>
+  </data>
+  <data name="startup.error.com" xml:space="preserve">
+    <value>Windows could not create or read the startup shortcut.</value>
+  </data>
+  <data name="startup.error.io" xml:space="preserve">
+    <value>The Startup folder could not be read or changed.</value>
+  </data>
+  <data name="startup.error.timeout" xml:space="preserve">
+    <value>Windows did not answer in time. Try again.</value>
+  </data>
 </root>

@@ -6,6 +6,7 @@ using Tavi.Windows.Desktops;
 using Tavi.Windows.Dock;
 using Tavi.Windows.Icons;
 using Tavi.Windows.Launching;
+using Tavi.Windows.Startup;
 using Tavi.Windows.Tracking;
 
 namespace Tavi.App.Infrastructure;
@@ -16,7 +17,7 @@ internal sealed class AppServices : IAsyncDisposable
     private readonly ILoggerFactory _logs;
 
     private AppServices(ILoggerFactory logs, string dataDirectory, IConfigurationStore store, IVirtualDesktopService desktops,
-        IWindowTracker windows, IIconProvider icons, IDockHost dock, WorkspaceCoordinator coordinator)
+        IWindowTracker windows, IIconProvider icons, IDockHost dock, IStartupRegistrationService startup, WorkspaceCoordinator coordinator)
     {
         _logs = logs;
         DataDirectory = dataDirectory;
@@ -25,6 +26,7 @@ internal sealed class AppServices : IAsyncDisposable
         Windows = windows;
         Icons = icons;
         Dock = dock;
+        Startup = startup;
         Coordinator = coordinator;
     }
 
@@ -35,6 +37,7 @@ internal sealed class AppServices : IAsyncDisposable
     public IWindowTracker Windows { get; }
     public IIconProvider Icons { get; }
     public IDockHost Dock { get; }
+    public IStartupRegistrationService Startup { get; }
     public WorkspaceCoordinator Coordinator { get; }
     public ILogger Log => _logs.CreateLogger("Tavi");
 
@@ -48,7 +51,7 @@ internal sealed class AppServices : IAsyncDisposable
         var windows = new WindowTracker(desktops);
         var launcher = new WindowsLaunchService(new WindowsCredentialPrompt(), logs.CreateLogger("Launch"));
         var coordinator = new WorkspaceCoordinator(store, desktops, launcher, windows, TimeProvider.System, new LoggerAdapter(logs.CreateLogger("Coordinator")));
-        return new AppServices(logs, data, store, desktops, windows, new ShellIconProvider(), new DockHost(stateFilePath: Path.Combine(data, "taskbar-state.json")), coordinator);
+        return new AppServices(logs, data, store, desktops, windows, new ShellIconProvider(), new DockHost(stateFilePath: Path.Combine(data, "taskbar-state.json")), new StartupRegistrationService(), coordinator);
     }
 
     public async ValueTask DisposeAsync()

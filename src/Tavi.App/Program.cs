@@ -25,9 +25,11 @@ public static class Program
 
         // One Tavi per Windows session. A second start only asks the first to show Settings; it reads and writes nothing.
         using var instance = SingleInstance.Acquire();
+        var autostart = Tavi.Windows.Startup.StartupRegistrationService.IsAutostartLaunch(args);
         if (!instance.IsFirst)
         {
-            instance.SignalFirstInstance();
+            // A start from the Startup folder must not pop Settings open in a Tavi the user already started by hand.
+            if (!autostart) instance.SignalFirstInstance();
             return 0;
         }
 
@@ -35,7 +37,7 @@ public static class Program
         Microsoft.UI.Xaml.Application.Start(callback =>
         {
             SynchronizationContext.SetSynchronizationContext(new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
-            _ = new App(instance);
+            _ = new App(instance, autostart);
         });
         return 0;
     }

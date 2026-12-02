@@ -5,6 +5,7 @@ using Tavi.App.Infrastructure;
 using Tavi.Application.Ports;
 using Tavi.Windows.Dock;
 using Tavi.Windows.Shell;
+using Tavi.Windows.Startup;
 
 namespace Tavi.App;
 
@@ -14,6 +15,7 @@ public partial class App : Microsoft.UI.Xaml.Application
     private const uint ModAlt = 1, ModControl = 2;
 
     private readonly SingleInstance _instance;
+    private readonly bool _autostart;
     private DispatcherQueue? _dispatcher;
     private AppServices? _services;
     private UiContext? _ui;
@@ -23,9 +25,10 @@ public partial class App : Microsoft.UI.Xaml.Application
     private bool _dockVisible = true;
     private bool _exiting;
 
-    internal App(SingleInstance instance)
+    internal App(SingleInstance instance, bool autostart)
     {
         _instance = instance;
+        _autostart = autostart;
         InitializeComponent();
         UnhandledException += (_, e) =>
         {
@@ -40,6 +43,10 @@ public partial class App : Microsoft.UI.Xaml.Application
         _dispatcher = DispatcherQueue.GetForCurrentThread();
         try
         {
+            // A start from the Startup folder waits for the shell before anything is created, so the dock never attaches to
+            // a taskbar that is still being built. The single-instance mutex is already held, so a manual start in the
+            // meantime only signals this instance.
+            if (_autostart) await ShellReadiness.WaitAsync(CancellationToken.None);
             _services = await AppServices.CreateAsync();
             await _services.Coordinator.InitializeAsync(CancellationToken.None);
             Loc.Apply(_services.Coordinator.State.Config.Language);

@@ -21,6 +21,7 @@
                 <NavigationViewItem x:Name="WorkspacesItem" Tag="Workspaces" />
                 <NavigationViewItem x:Name="EntriesItem" Tag="Entries" />
                 <NavigationViewItem x:Name="DockItem" Tag="Dock" />
+                <NavigationViewItem x:Name="StartupItem" Tag="Startup" />
                 <NavigationViewItem x:Name="IoItem" Tag="ImportExport" />
                 <NavigationViewItem x:Name="DiagItem" Tag="Diagnostics" />
             </NavigationView.MenuItems>
