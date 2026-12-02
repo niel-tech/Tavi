@@ -251,16 +251,20 @@ public static class DockGeometry
     /// Active workspace badge. A bottom dock keeps it at the left edge of the work area, vertically centered on the dock.
     /// A left dock puts it in the bottom-left corner and a right dock in the bottom-right corner. If the capsule already
     /// fills that corner, the badge moves up just clear of it. Returns null when a bottom dock leaves no room beside it.
+    /// <paramref name="mirrored"/> puts the badge on the opposite side in every placement: the right edge beside a bottom
+    /// dock, the bottom-right corner beside a left dock and the bottom-left corner beside a right dock. The side is a
+    /// session choice of the user, so it is an argument here and not part of the dock settings.
     /// </summary>
-    public static RectPx? WorkspaceBadgeBounds(RectPx dockBounds, RectPx workArea, int desiredWidthPx, int heightPx, double scale, DockPlacement placement = DockPlacement.BottomCenter)
+    public static RectPx? WorkspaceBadgeBounds(RectPx dockBounds, RectPx workArea, int desiredWidthPx, int heightPx, double scale, DockPlacement placement = DockPlacement.BottomCenter, bool mirrored = false)
     {
         var margin = (int)Math.Ceiling(OuterMarginDip * scale);
         var gap = (int)Math.Ceiling(HoverBannerGapDip * scale);
         if (placement is DockPlacement.LeftCenter or DockPlacement.RightCenter)
         {
+            var atLeft = (placement == DockPlacement.LeftCenter) != mirrored;
             var maxWidth = Math.Max(1, workArea.Width - (2 * margin));
             var width = Math.Clamp(desiredWidthPx, 1, maxWidth);
-            var left = placement == DockPlacement.LeftCenter
+            var left = atLeft
                 ? workArea.Left + margin
                 : Math.Max(workArea.Left + margin, workArea.Right - margin - width);
             var top = workArea.Bottom - margin - heightPx;
@@ -270,18 +274,21 @@ public static class DockGeometry
 
             var lifted = dockBounds.Top - gap - heightPx;
             if (lifted >= workArea.Top) return new RectPx(left, lifted, left + width, lifted + heightPx);
-            left = placement == DockPlacement.LeftCenter
+            left = atLeft
                 ? Math.Min(workArea.Right - margin - width, dockBounds.Right + gap)
                 : Math.Max(workArea.Left + margin, dockBounds.Left - gap - width);
             return new RectPx(left, top, left + width, top + heightPx);
         }
 
-        var edge = workArea.Left + margin;
-        var available = dockBounds.Left - gap - edge;
+        // Beside a bottom dock the badge uses the room between the dock and the chosen edge of the work area.
+        var available = mirrored
+            ? workArea.Right - margin - (dockBounds.Right + gap)
+            : dockBounds.Left - gap - (workArea.Left + margin);
         if (available < (int)Math.Ceiling(48 * scale)) return null;
         var badgeWidth = Math.Clamp(desiredWidthPx, 1, available);
         var centered = dockBounds.Top + ((dockBounds.Height - heightPx) / 2);
-        return new RectPx(edge, centered, edge + badgeWidth, centered + heightPx);
+        var badgeLeft = mirrored ? workArea.Right - margin - badgeWidth : workArea.Left + margin;
+        return new RectPx(badgeLeft, centered, badgeLeft + badgeWidth, centered + heightPx);
     }
 
     private static bool Intersects(RectPx a, RectPx b) =>

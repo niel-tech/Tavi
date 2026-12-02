@@ -28,7 +28,9 @@ internal sealed partial class DockWindow : Window
     private readonly UiContext _ui;
     private readonly DispatcherQueueTimer _refresh;
     private readonly DockPillWindow _hoverBanner = new();
-    private readonly DockPillWindow _workspaceBadge = new();
+    private readonly DockPillWindow _workspaceBadge = new(movable: true);
+    // Session-only: the side the user gave the badge by double clicking it. Never written to the settings or an export.
+    private bool _badgeMirrored;
     private readonly DockClockWindow _clock = new();
     private readonly DispatcherQueueTimer _clockTimer;
     private readonly DockArrowWindow _moveLeft;
@@ -91,6 +93,12 @@ internal sealed partial class DockWindow : Window
 
         Root.PointerMoved += (_, e) => UpdateEdgeArrows(e.GetCurrentPoint(Root).Position);
         Root.PointerExited += (_, _) => _hideArrows.Start();
+
+        _workspaceBadge.FlipRequested += () =>
+        {
+            _badgeMirrored = !_badgeMirrored;
+            UpdateWorkspaceBadge(_ui.Coordinator.State, _ui.Services.Dock.Status, force: true);
+        };
 
         _clockTimer = _ui.Dispatcher.CreateTimer();
         _clockTimer.Interval = TimeSpan.FromSeconds(1);
@@ -178,7 +186,7 @@ internal sealed partial class DockWindow : Window
         Announce(state);
     }
 
-    private void UpdateWorkspaceBadge(AppState state, DockStatus status)
+    private void UpdateWorkspaceBadge(AppState state, DockStatus status, bool force = false)
     {
         if (!status.Visible || status.Bounds.Width <= 0)
         {
@@ -198,14 +206,19 @@ internal sealed partial class DockWindow : Window
         var name = state.ActiveWorkspace?.Name ?? Loc.Get("dock.global");
         var widthPx = _workspaceBadge.MeasureWidthPx(name, scale);
         var heightPx = (int)Math.Ceiling(DockGeometry.PillHeightDip * scale);
-        var bounds = DockGeometry.WorkspaceBadgeBounds(status.Bounds, monitor.WorkArea, widthPx, heightPx, scale, _ui.Coordinator.State.Config.Dock.Placement);
+        var placement = _ui.Coordinator.State.Config.Dock.Placement;
+        var bounds = DockGeometry.WorkspaceBadgeBounds(status.Bounds, monitor.WorkArea, widthPx, heightPx, scale, placement, _badgeMirrored);
+        // A chosen side without room (a wide dock leaves none beside it) must not make the badge vanish, because a hidden
+        // badge can not be double clicked back; it stays on the original side until the other one has room.
+        if (bounds is null && _badgeMirrored)
+            bounds = DockGeometry.WorkspaceBadgeBounds(status.Bounds, monitor.WorkArea, widthPx, heightPx, scale, placement);
         if (bounds is null)
         {
             _workspaceBadge.Hide();
             return;
         }
 
-        _workspaceBadge.ShowAt(name, bounds.Value, UiHelpers.ThemeOf(state.Config.Dock.Theme));
+        _workspaceBadge.ShowAt(name, bounds.Value, UiHelpers.ThemeOf(state.Config.Dock.Theme), force);
     }
 
     private void ShowHoverBanner(string tip)

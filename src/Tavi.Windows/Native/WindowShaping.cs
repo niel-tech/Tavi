@@ -25,7 +25,7 @@ public static class WindowShaping
         NativeMethods.SetLayeredWindowAttributes(hwnd, 0, alpha, NativeMethods.LwaAlpha);
     }
 
-    /// <summary>Lets pointer events pass through a pure display overlay (hover banner, workspace badge).</summary>
+    /// <summary>Lets pointer events pass through a pure display overlay (hover banner).</summary>
     public static void MakeClickThrough(nint hwnd)
     {
         var ex = NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GwlExStyle);
@@ -119,6 +119,13 @@ public static class WindowShaping
         if (!NativeMethods.GetCursorPos(out var point)) return false;
         return point.X >= rect.Left && point.X < rect.Right && point.Y >= rect.Top && point.Y < rect.Bottom;
     }
+
+    /// <summary>
+    /// Pointer position in screen pixels. A window that follows the pointer moves under it, so window-relative pointer
+    /// coordinates would shift with every step; the screen position does not.
+    /// </summary>
+    public static (int X, int Y)? CursorPosition() =>
+        NativeMethods.GetCursorPos(out var point) ? (point.X, point.Y) : null;
 
     /// <summary>Monitor, work area and effective DPI containing the point (nearest monitor when outside all).</summary>
     public static MonitorGeometry? MonitorAt(int x, int y)

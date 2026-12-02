@@ -336,6 +336,39 @@ public class LaunchPlannerAndGeometryTests
     }
 
     [Fact]
+    public void A_mirrored_workspace_badge_sits_at_the_right_work_area_edge_beside_a_bottom_dock()
+    {
+        var dock = new RectPx(760, 1010, 1160, 1070);
+        var work = new RectPx(0, 0, 1920, 1080);
+        var badge = DockGeometry.WorkspaceBadgeBounds(dock, work, 140, 30, 1.0, DockPlacement.BottomCenter, mirrored: true);
+        Assert.NotNull(badge);
+        Assert.Equal(1920 - 16 - 140, badge.Value.Left);
+        Assert.Equal(1920 - 16, badge.Value.Right);
+        Assert.Equal(1010 + 15, badge.Value.Top);
+
+        // Room is measured from the dock to the chosen edge: a dock that reaches the right edge leaves none there,
+        // while the left side of the same dock still has room.
+        var wide = new RectPx(300, 1010, 1900, 1070);
+        Assert.Null(DockGeometry.WorkspaceBadgeBounds(wide, work, 140, 30, 1.0, DockPlacement.BottomCenter, mirrored: true));
+        Assert.NotNull(DockGeometry.WorkspaceBadgeBounds(wide, work, 140, 30, 1.0));
+    }
+
+    [Fact]
+    public void A_mirrored_workspace_badge_takes_the_opposite_bottom_corner_of_a_side_dock()
+    {
+        var work = new RectPx(0, 0, 1920, 1080);
+        var left = DockGeometry.WorkspaceBadgeBounds(new RectPx(10, 410, 70, 670), work, 140, 30, 1.0, DockPlacement.LeftCenter, mirrored: true);
+        Assert.NotNull(left);
+        Assert.Equal(1920 - 16 - 140, left.Value.Left);
+        Assert.Equal(1080 - 16 - 30, left.Value.Top);
+
+        var right = DockGeometry.WorkspaceBadgeBounds(new RectPx(1850, 410, 1910, 670), work, 140, 30, 1.0, DockPlacement.RightCenter, mirrored: true);
+        Assert.NotNull(right);
+        Assert.Equal(16, right.Value.Left);
+        Assert.Equal(1080 - 16 - 30, right.Value.Top);
+    }
+
+    [Fact]
     public void A_left_taskbar_is_never_covered()
     {
         var work = new RectPx(300, 0, 1920, 1080); // taskbar occupies the left 300 px
