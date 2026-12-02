@@ -37,6 +37,9 @@ Version `1.0.0-preview.1` stays because mandatory checks are not passed. "Partia
 | U01 | PARTIAL | Capsule geometry measured in the S01 spike; dock visual checked on this host. Not a pass. |
 | U02 | NOT RUN | Auto-hide taskbar, native reveal and fallback not tested on the device. |
 | U03 | NOT RUN | Only 100 % DPI and one monitor available. |
+| U04 | PASS (reported by the user, 2026-12-02) | The user ran the checks on this host and reported them passed, including that Exit, tray hide, leaving the mode and killing Tavi in Task Manager switch auto-hide off. Not observed by the implementing agent; the sub-items were not recorded one by one. Same limits as U03: one Windows 11 build family, one monitor, 100 % scaling. |
+| C04 | PASS (reported by the user, 2026-12-02) | Enable/disable of the Startup folder entry and the sign-out/sign-in start were run by the user and reported passed. Not observed by the implementing agent; the sub-items were not recorded one by one. |
+| Badge | PASS (reported by the user, 2026-12-02) | Dragging the workspace badge, the click returning it, and the double-click side change (docs/04) were run by the user on the published build and reported passed. Not part of docs/07; 100 % scaling and one monitor only. |
 | G01 | PARTIAL | Group popup renders with its entries on this host (checked on screen). Launching a leaf, Esc, outside click, desktop switch closing and mixed UNC/EXE/.lnk/URL/nested content not run as acceptance. |
 | G02 | NOT RUN | Explorer drag and drop, keyboard and Narrator not tested. Settings tree drag handler rewritten, not exercised by a drag. |
 | L01 | PARTIAL | `LaunchPlanner` and launch unit tests pass; no real EXE, UNC or script launch run in this session. |
