@@ -10,7 +10,7 @@ namespace Tavi.App;
 
 /// <summary>
 /// Small non-activating, click-through topmost pill with native Windows 11 DWM rounded corners.
-/// Reused for both the hovered icon title bar above the dock and the active workspace badge at the left edge.
+/// Reused for both the hovered icon title bar and the active workspace badge.
 /// </summary>
 internal sealed class DockPillWindow : Window
 {
